@@ -5,426 +5,439 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>V-Music — Pure Music, Zero Ads</title>
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#10b981">
+  <meta name="theme-color" content="#0a0a0c">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='115' fill='%23111315'/%3E%3Cpath d='M130 165 Q256 95 382 165' fill='none' stroke='%2322c55e' stroke-width='26' stroke-linecap='round'/%3E%3Cpath d='M162 212 Q256 158 350 212' fill='none' stroke='%2322c55e' stroke-width='24' stroke-linecap='round'/%3E%3Cpath d='M192 255 L320 255 L256 392 Z' fill='none' stroke='%2322c55e' stroke-width='26' stroke-linejoin='round'/%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: #09090b; color: #f4f4f5; overflow-x: hidden; user-select: none; }
-    ::-webkit-scrollbar { width: 4px; height: 4px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 99px; }
-    .glass { background: rgba(24, 24, 27, 0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    body { background: #0a0a0c; color: #f4f4f5; overflow-x: hidden; user-select: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .floating-nav {
+      background: rgba(28, 25, 29, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .glass-bar {
+      background: rgba(24, 24, 27, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
     .album-spin { animation: spin 18s linear infinite; }
     .album-paused { animation-play-state: paused; }
     @keyframes spin { 100% { transform: rotate(360deg); } }
-    .eq-bar { width: 3px; background: #22c55e; border-radius: 2px; animation: eq 0.8s ease-in-out infinite alternate; }
-    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
-    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
-    @keyframes eq { 0% { height: 4px; } 100% { height: 14px; } }
     input[type=range] { -webkit-appearance: none; background: transparent; }
-    input[type=range]::-webkit-slider-runnable-track { height: 5px; border-radius: 99px; background: #27272a; }
-    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 14px; width: 14px; border-radius: 50%; background: #22c55e; margin-top: -4.5px; cursor: pointer; box-shadow: 0 0 10px rgba(34,197,94,0.6); }
+    input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 99px; background: #27272a; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 14px; width: 14px; border-radius: 50%; background: #e11d48; margin-top: -5px; cursor: pointer; }
   </style>
 </head>
-<body class="pb-36">
+<body class="pb-40">
 
-  <!-- Top Header with Custom Spotify-Style V Logo -->
-  <header class="sticky top-0 z-30 glass border-b border-zinc-800/80 px-4 py-3">
-    <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <!-- Custom Spotify-Style Green V Logo -->
-        <div class="w-10 h-10 rounded-2xl bg-[#111315] border border-emerald-500/40 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
-          <svg viewBox="0 0 512 512" class="w-8 h-8">
+  <!-- Top Sleek Status / Update Bar (Like Screenshot) -->
+  <div id="topUpdateBar" class="sticky top-0 z-30 bg-[#1a181c]/95 backdrop-blur-md border-b border-white/5 px-4 py-2.5 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-cloud-arrow-down text-white text-xs"></i>
+      </div>
+      <div class="min-w-0">
+        <p class="text-xs font-bold text-white truncate">V-Music 2.0 • Full Songs</p>
+        <p class="text-[10px] text-zinc-400 truncate">Zero Ads • Unlimited Streaming</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button onclick="refreshCatalog()" class="px-3.5 py-1.5 rounded-full bg-[#4c1d3d] hover:bg-[#6b2152] text-pink-200 text-xs font-bold transition">
+        Sync
+      </button>
+      <button onclick="document.getElementById('topUpdateBar').remove()" class="w-7 h-7 rounded-full flex items-center justify-center text-zinc-400 hover:text-white">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- TAB 1: HOME VIEW -->
+  <main id="page-home" class="max-w-3xl mx-auto">
+    
+    <!-- Hero Featured Spotlight Banner -->
+    <section class="relative w-full h-[340px] sm:h-[380px] overflow-hidden">
+      <img id="heroImg" src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900&q=85" class="w-full h-full object-cover object-center" />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c]/55 to-transparent"></div>
+      
+      <!-- Top Brand Pill on Hero -->
+      <div class="absolute top-4 left-4 flex items-center gap-2 bg-black/45 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
+        <svg viewBox="0 0 512 512" class="w-4 h-4">
+          <path d="M125 165 Q256 90 387 165" fill="none" stroke="#22c55e" stroke-width="34" stroke-linecap="round"/>
+          <path d="M160 212 Q256 155 352 212" fill="none" stroke="#22c55e" stroke-width="32" stroke-linecap="round"/>
+          <path d="M190 256 L322 256 L256 396 Z" fill="none" stroke="#22c55e" stroke-width="34" stroke-linejoin="round"/>
+        </svg>
+        <span class="text-xs font-extrabold tracking-wide text-white">V-MUSIC</span>
+      </div>
+
+      <!-- Hero Bottom Center Content -->
+      <div class="absolute bottom-5 inset-x-4 flex flex-col items-center text-center">
+        <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-bold uppercase tracking-widest mb-2">
+          Featured Full Track
+        </span>
+        <h1 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight line-clamp-1">
+          Midnight Lo-Fi & Chill Beats
+        </h1>
+        <p id="heroSubtitle" class="text-xs text-zinc-300 mt-1 line-clamp-1">
+          Full Length • Studio Quality • Zero Ads
+        </p>
+        <div class="flex items-center gap-3 mt-4">
+          <button onclick="playHeroTrack()" class="px-7 py-2.5 rounded-full bg-white text-zinc-950 font-extrabold text-xs flex items-center gap-2 shadow-xl hover:scale-105 transition">
+            <i class="fa-solid fa-play"></i> Play Now
+          </button>
+          <label class="cursor-pointer px-4 py-2.5 rounded-full bg-white/15 backdrop-blur-md text-white font-bold text-xs border border-white/15 hover:bg-white/25 transition">
+            <i class="fa-solid fa-folder-open mr-1"></i> Local MP3
+            <input type="file" id="localFileInput" accept="audio/*" multiple class="hidden" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 1: Continue Listening (Horizontal Cards like Screenshot) -->
+    <section class="px-4 mt-4">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base font-extrabold text-white tracking-tight">Continue Listening</h2>
+        <span class="text-[11px] text-zinc-400 font-semibold">Full Tracks</span>
+      </div>
+      <div id="continueRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2"></div>
+    </section>
+
+    <!-- Row 2: Trending Now (Horizontal Cards) -->
+    <section class="px-4 mt-6">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base font-extrabold text-white tracking-tight">Trending Full Hits</h2>
+        <button onclick="switchNav('search')" class="text-xs font-bold text-rose-400">See All</button>
+      </div>
+      <div id="trendingRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2"></div>
+    </section>
+
+    <!-- Row 3: Chill & Lo-Fi Vibes -->
+    <section class="px-4 mt-6">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base font-extrabold text-white tracking-tight">Electronic & Bass</h2>
+      </div>
+      <div id="chillRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2"></div>
+    </section>
+
+  </main>
+
+  <!-- TAB 2: SEARCH VIEW -->
+  <main id="page-search" class="hidden max-w-3xl mx-auto px-4 pt-5">
+    <h1 class="text-xl font-extrabold text-white mb-3">Search Full Songs</h1>
+    <div class="relative mb-4">
+      <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 text-sm"></i>
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Search any song, artist, remix, lofi..."
+        class="w-full bg-[#18181b] border border-white/10 focus:border-rose-500 rounded-full pl-11 pr-10 py-3 text-sm text-white placeholder-zinc-500 outline-none"
+      />
+      <button id="clearSearchBtn" class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Quick Genre Chips -->
+    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-3 mb-2">
+      <button onclick="searchFullSongs('Bollywood')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">Bollywood</button>
+      <button onclick="searchFullSongs('Lofi')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">Lo-Fi Chill</button>
+      <button onclick="searchFullSongs('Punjabi')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">Punjabi</button>
+      <button onclick="searchFullSongs('Hip Hop')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">Hip-Hop</button>
+      <button onclick="searchFullSongs('Electronic')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">Electronic</button>
+    </div>
+
+    <div id="searchLoader" class="hidden py-12 text-center">
+      <i class="fa-solid fa-circle-notch fa-spin text-2xl text-rose-500"></i>
+      <p class="text-xs text-zinc-400 mt-2">Searching full-length tracks...</p>
+    </div>
+
+    <div id="searchResultsList" class="space-y-2.5"></div>
+  </main>
+
+  <!-- TAB 3: LIBRARY VIEW -->
+  <main id="page-library" class="hidden max-w-3xl mx-auto px-4 pt-5">
+    <div class="flex items-center justify-between mb-4">
+      <h1 class="text-xl font-extrabold text-white">Your Library</h1>
+      <button onclick="createNewPlaylist()" class="px-3.5 py-1.5 rounded-full bg-rose-600 text-white text-xs font-bold">
+        + Playlist
+      </button>
+    </div>
+
+    <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5">Liked Songs (<span id="likedCount">0</span>)</h2>
+    <div id="likedList" class="space-y-2.5 mb-6"></div>
+
+    <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5">Playlists</h2>
+    <div id="playlistsContainer" class="space-y-2.5"></div>
+  </main>
+
+  <!-- TAB 4: PROFILE & ADD SONG VIEW -->
+  <main id="page-profile" class="hidden max-w-3xl mx-auto px-4 pt-6">
+    <div class="bg-[#16161a] border border-white/10 rounded-3xl p-5 text-center">
+      <div class="w-20 h-20 rounded-full mx-auto bg-gradient-to-tr from-rose-500 to-emerald-500 p-0.5">
+        <div class="w-full h-full rounded-full bg-[#111315] flex items-center justify-center">
+          <svg viewBox="0 0 512 512" class="w-11 h-11">
             <path d="M125 165 Q256 90 387 165" fill="none" stroke="#22c55e" stroke-width="30" stroke-linecap="round"/>
             <path d="M160 212 Q256 155 352 212" fill="none" stroke="#22c55e" stroke-width="28" stroke-linecap="round"/>
             <path d="M190 256 L322 256 L256 396 Z" fill="none" stroke="#22c55e" stroke-width="30" stroke-linejoin="round"/>
           </svg>
         </div>
-        <div>
-          <h1 class="text-base font-extrabold tracking-tight leading-none flex items-center gap-1.5">
-            V-Music
-            <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Ad-Free</span>
-          </h1>
-          <p class="text-[11px] text-zinc-400 mt-0.5">Pure Music • Zero Interruptions</p>
-        </div>
       </div>
-
-      <label class="cursor-pointer bg-zinc-800/90 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold px-3 py-2 rounded-xl border border-zinc-700/70 flex items-center gap-1.5 transition">
-        <i class="fa-solid fa-folder-open text-emerald-400"></i>
-        <span>Local MP3</span>
-        <input type="file" id="localFileInput" accept="audio/*" multiple class="hidden" />
-      </label>
+      <h2 class="text-lg font-extrabold text-white mt-3">V-Music Studio</h2>
+      <p class="text-xs text-zinc-400">100% Free • Ad-Free • Full-Length Audio</p>
     </div>
 
-    <!-- Search Bar -->
-    <div class="max-w-3xl mx-auto mt-3 relative">
-      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-sm"></i>
-      <input
-        id="searchInput"
-        type="text"
-        placeholder="Search songs, Arijit Singh, Sidhu Moose Wala, Bengali, Lo-Fi..."
-        class="w-full bg-zinc-900/90 border border-zinc-800 focus:border-emerald-500 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition"
-      />
-      <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="max-w-3xl mx-auto px-4 pt-4">
-
-    <!-- Quick Mood / Language Pills -->
-    <div id="genrePills" class="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
-      <button data-query="Arijit Singh hits" class="genre-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500 text-zinc-950">Trending Hindi</button>
-      <button data-query="Punjabi top hits" class="genre-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700">Punjabi Beats</button>
-      <button data-query="Bengali romantic songs" class="genre-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700">Bengali Hits</button>
-      <button data-query="Bollywood lofi chill" class="genre-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700">Lo-Fi & Chill</button>
-      <button data-query="English pop hits" class="genre-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700">English Pop</button>
-      <button data-query="Bhakti devotional songs" class="genre-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700">Devotional</button>
-    </div>
-
-    <!-- Navigation Tabs -->
-    <div class="grid grid-cols-3 gap-2 bg-zinc-900/90 p-1 rounded-xl border border-zinc-800/80 my-4">
-      <button onclick="switchTab('discover')" id="tab-discover" class="tab-btn py-2 rounded-lg text-xs font-bold bg-zinc-800 text-emerald-400 transition">
-        <i class="fa-solid fa-compass mr-1"></i> Discover
-      </button>
-      <button onclick="switchTab('liked')" id="tab-liked" class="tab-btn py-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition">
-        <i class="fa-solid fa-heart mr-1"></i> Liked (<span id="likedCount">0</span>)
-      </button>
-      <button onclick="switchTab('playlists')" id="tab-playlists" class="tab-btn py-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition">
-        <i class="fa-solid fa-list-ul mr-1"></i> Playlists
-      </button>
-    </div>
-
-    <!-- Section: Discover -->
-    <section id="view-discover">
-      <div class="flex items-center justify-between mb-3">
-        <h2 id="sectionTitle" class="text-sm font-bold text-zinc-200">Trending Hindi Hits</h2>
-        <button onclick="playAllCurrent()" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
-          <i class="fa-solid fa-play"></i> Play All
+    <!-- Add Custom Full Song Form (For Admin/User) -->
+    <div class="bg-[#16161a] border border-white/10 rounded-3xl p-5 mt-4">
+      <h3 class="text-sm font-extrabold text-white mb-1">Add Custom Full Song (MP3 URL)</h3>
+      <p class="text-[11px] text-zinc-400 mb-3">Paste any direct .mp3 link to add a full song to your app:</p>
+      <div class="space-y-2.5">
+        <input id="customTitle" type="text" placeholder="Song Name (e.g. Tum Hi Ho Full)" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none" />
+        <input id="customArtist" type="text" placeholder="Artist Name (e.g. Arijit Singh)" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none" />
+        <input id="customUrl" type="url" placeholder="Direct MP3 Link (https://...mp3)" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none" />
+        <button onclick="addCustomSongUrl()" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition">
+          + Add Full Song Now
         </button>
       </div>
-
-      <div id="loader" class="hidden py-12 text-center">
-        <i class="fa-solid fa-circle-notch fa-spin text-2xl text-emerald-400"></i>
-        <p class="text-xs text-zinc-400 mt-2">Fetching crystal clear tracks...</p>
-      </div>
-
-      <div id="songList" class="space-y-2"></div>
-    </section>
-
-    <!-- Section: Liked Songs -->
-    <section id="view-liked" class="hidden">
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="text-sm font-bold text-zinc-200">Your Liked Songs</h2>
-        <button onclick="playLikedAll()" class="text-xs font-bold text-emerald-400 hover:text-emerald-300">
-          <i class="fa-solid fa-play mr-1"></i> Play Liked
-        </button>
-      </div>
-      <div id="likedList" class="space-y-2"></div>
-    </section>
-
-    <!-- Section: Custom Playlists -->
-    <section id="view-playlists" class="hidden">
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="text-sm font-bold text-zinc-200">My Custom Playlists</h2>
-        <button onclick="createNewPlaylist()" class="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-bold px-3 py-1.5 rounded-lg transition">
-          <i class="fa-solid fa-plus mr-1"></i> New Playlist
-        </button>
-      </div>
-      <div id="playlistsContainer" class="space-y-3"></div>
-    </section>
-
+    </div>
   </main>
 
-  <!-- Bottom Mini Player -->
-  <div id="miniPlayer" class="fixed bottom-0 inset-x-0 z-40 glass border-t border-zinc-800 px-4 py-2.5 transition-transform">
-    <div class="max-w-3xl mx-auto">
-      <div class="w-full h-1 bg-zinc-800 rounded-full overflow-hidden mb-2 cursor-pointer" onclick="openFullPlayer()">
-        <div id="miniProgress" class="h-full bg-emerald-400 w-0 transition-all"></div>
-      </div>
-
-      <div class="flex items-center justify-between gap-3">
-        <div onclick="openFullPlayer()" class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer">
-          <img id="miniArt" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23111315'/%3E%3Cpath d='M130 165 Q256 95 382 165' fill='none' stroke='%2322c55e' stroke-width='26' stroke-linecap='round'/%3E%3Cpath d='M162 212 Q256 158 350 212' fill='none' stroke='%2322c55e' stroke-width='24' stroke-linecap='round'/%3E%3Cpath d='M192 255 L320 255 L256 392 Z' fill='none' stroke='%2322c55e' stroke-width='26' stroke-linejoin='round'/%3E%3C/svg%3E" class="w-11 h-11 rounded-xl object-cover border border-emerald-500/30 shrink-0" />
-          <div class="min-w-0">
-            <h4 id="miniTitle" class="text-sm font-bold text-white truncate">Select a song to play</h4>
-            <p id="miniArtist" class="text-xs text-zinc-400 truncate">V-Music Ad-Free Player</p>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2 shrink-0">
-          <button onclick="toggleLikeCurrent()" id="miniLikeBtn" class="w-9 h-9 rounded-full flex items-center justify-center text-zinc-400 hover:text-rose-500 transition">
-            <i class="fa-regular fa-heart"></i>
-          </button>
-          <button onclick="prevTrack()" class="w-9 h-9 rounded-full flex items-center justify-center text-zinc-300 hover:text-white">
-            <i class="fa-solid fa-backward-step"></i>
-          </button>
-          <button onclick="togglePlay()" id="miniPlayBtn" class="w-11 h-11 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 flex items-center justify-center shadow-lg shadow-emerald-500/25 transition">
-            <i class="fa-solid fa-play text-base ml-0.5"></i>
-          </button>
-          <button onclick="nextTrack()" class="w-9 h-9 rounded-full flex items-center justify-center text-zinc-300 hover:text-white">
-            <i class="fa-solid fa-forward-step"></i>
-          </button>
+  <!-- Compact Floating Mini Player (Above Bottom Nav) -->
+  <div id="miniPlayer" class="hidden fixed bottom-24 inset-x-3 z-40 max-w-md mx-auto glass-bar border border-white/10 rounded-2xl px-3.5 py-2 shadow-2xl">
+    <div class="flex items-center justify-between gap-2.5">
+      <div onclick="openFullPlayer()" class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
+        <img id="miniArt" src="" class="w-10 h-10 rounded-xl object-cover shrink-0" />
+        <div class="min-w-0">
+          <h4 id="miniTitle" class="text-xs font-bold text-white truncate">Song Title</h4>
+          <p id="miniArtist" class="text-[10px] text-zinc-400 truncate">Artist</p>
         </div>
       </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="togglePlay()" id="miniPlayBtn" class="w-9 h-9 rounded-full bg-white text-zinc-950 flex items-center justify-center text-xs">
+          <i class="fa-solid fa-play ml-0.5"></i>
+        </button>
+        <button onclick="nextTrack()" class="w-8 h-8 rounded-full text-zinc-300 flex items-center justify-center text-xs">
+          <i class="fa-solid fa-forward-step"></i>
+        </button>
+      </div>
+    </div>
+    <div class="w-full h-0.5 bg-white/10 rounded-full overflow-hidden mt-1.5">
+      <div id="miniProgress" class="h-full bg-rose-500 w-0"></div>
     </div>
   </div>
 
+  <!-- FLOATING PILL BOTTOM NAVIGATION (Exact Screenshot Style: Home, Search, Library, Profile) -->
+  <nav class="fixed bottom-4 inset-x-4 z-40 max-w-md mx-auto floating-nav rounded-full px-3 py-2 border border-white/10">
+    <div class="grid grid-cols-4 items-center text-center">
+      <button onclick="switchNav('home')" id="nav-home" class="nav-item flex flex-col items-center justify-center py-1 rounded-full bg-[#381828] text-rose-400 transition">
+        <i class="fa-solid fa-house text-base"></i>
+        <span class="text-[10px] font-bold mt-0.5">Home</span>
+      </button>
+      <button onclick="switchNav('search')" id="nav-search" class="nav-item flex flex-col items-center justify-center py-1 rounded-full text-zinc-300 hover:text-white transition">
+        <i class="fa-solid fa-magnifying-glass text-base"></i>
+        <span class="text-[10px] font-semibold mt-0.5">Search</span>
+      </button>
+      <button onclick="switchNav('library')" id="nav-library" class="nav-item flex flex-col items-center justify-center py-1 rounded-full text-zinc-300 hover:text-white transition">
+        <i class="fa-solid fa-layer-group text-base"></i>
+        <span class="text-[10px] font-semibold mt-0.5">Library</span>
+      </button>
+      <button onclick="switchNav('profile')" id="nav-profile" class="nav-item flex flex-col items-center justify-center py-1 rounded-full text-zinc-300 hover:text-white transition">
+        <div class="w-4 h-4 rounded-full bg-white mb-0.5"></div>
+        <span class="text-[10px] font-semibold">Profile</span>
+      </button>
+    </div>
+  </nav>
+
   <!-- Full-Screen Now Playing Modal -->
-  <div id="fullPlayerModal" class="fixed inset-0 z-50 bg-zinc-950/98 backdrop-blur-2xl hidden flex-col justify-between p-6">
+  <div id="fullPlayerModal" class="fixed inset-0 z-50 bg-[#0a0a0c] hidden flex-col justify-between p-6">
     <div class="max-w-md mx-auto w-full flex items-center justify-between">
-      <button onclick="closeFullPlayer()" class="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300">
+      <button onclick="closeFullPlayer()" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white">
         <i class="fa-solid fa-chevron-down"></i>
       </button>
-      <div class="text-center">
-        <span class="text-[10px] uppercase tracking-widest text-emerald-400 font-bold">Now Playing • Zero Ads</span>
-        <p id="fullAlbum" class="text-xs text-zinc-400 truncate max-w-[180px]">V-Music Studio</p>
-      </div>
-      <button onclick="openAddToPlaylistModal()" class="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300" title="Add to Playlist">
-        <i class="fa-solid fa-folder-plus"></i>
+      <span class="text-[10px] uppercase tracking-widest text-rose-400 font-bold">Full Track • Zero Ads</span>
+      <button onclick="toggleLikeCurrent()" id="fullLikeBtn" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white">
+        <i class="fa-regular fa-heart"></i>
       </button>
     </div>
 
     <div class="max-w-md mx-auto w-full flex flex-col items-center my-auto">
-      <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full p-2 bg-gradient-to-tr from-emerald-500/30 via-zinc-800 to-teal-500/30 shadow-2xl shadow-emerald-500/10">
-        <img id="fullArt" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23111315'/%3E%3Cpath d='M130 165 Q256 95 382 165' fill='none' stroke='%2322c55e' stroke-width='26' stroke-linecap='round'/%3E%3Cpath d='M162 212 Q256 158 350 212' fill='none' stroke='%2322c55e' stroke-width='24' stroke-linecap='round'/%3E%3Cpath d='M192 255 L320 255 L256 392 Z' fill='none' stroke='%2322c55e' stroke-width='26' stroke-linejoin='round'/%3E%3C/svg%3E" class="w-full h-full rounded-full object-cover album-spin album-paused border-4 border-zinc-900" />
-        <div class="absolute inset-0 m-auto w-10 h-10 rounded-full bg-zinc-950 border-2 border-zinc-700"></div>
-      </div>
-
-      <div class="w-full flex items-center justify-between mt-8 gap-3">
-        <div class="min-w-0">
-          <h2 id="fullTitle" class="text-xl font-extrabold text-white truncate">Select a Track</h2>
-          <p id="fullArtist" class="text-sm text-zinc-400 truncate mt-0.5">Artist Name</p>
-        </div>
-        <button onclick="toggleLikeCurrent()" id="fullLikeBtn" class="w-11 h-11 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 text-lg shrink-0">
-          <i class="fa-regular fa-heart"></i>
-        </button>
+      <img id="fullArt" src="" class="w-64 h-64 sm:w-72 sm:h-72 rounded-3xl object-cover shadow-2xl border border-white/10" />
+      <div class="w-full text-center mt-6">
+        <h2 id="fullTitle" class="text-xl font-extrabold text-white truncate">Track Name</h2>
+        <p id="fullArtist" class="text-xs text-zinc-400 mt-1">Artist Name</p>
       </div>
 
       <div class="w-full mt-6">
         <input type="range" id="seekBar" value="0" min="0" max="100" class="w-full" />
-        <div class="flex justify-between text-[11px] font-medium text-zinc-400 mt-1.5">
+        <div class="flex justify-between text-[11px] text-zinc-400 mt-1">
           <span id="currentTimeEl">0:00</span>
           <span id="durationEl">0:00</span>
         </div>
       </div>
 
-      <div class="w-full flex items-center justify-between mt-6">
-        <button onclick="toggleShuffle()" id="shuffleBtn" class="text-zinc-400 hover:text-white text-lg transition">
-          <i class="fa-solid fa-shuffle"></i>
-        </button>
-        <button onclick="prevTrack()" class="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-white text-lg">
+      <div class="w-full flex items-center justify-center gap-6 mt-6">
+        <button onclick="prevTrack()" class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white text-lg">
           <i class="fa-solid fa-backward-step"></i>
         </button>
-        <button onclick="togglePlay()" id="fullPlayBtn" class="w-16 h-16 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 flex items-center justify-center text-2xl shadow-xl shadow-emerald-500/30 transition">
+        <button onclick="togglePlay()" id="fullPlayBtn" class="w-16 h-16 rounded-full bg-white text-zinc-950 flex items-center justify-center text-2xl shadow-xl">
           <i class="fa-solid fa-play ml-1"></i>
         </button>
-        <button onclick="nextTrack()" class="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-white text-lg">
+        <button onclick="nextTrack()" class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white text-lg">
           <i class="fa-solid fa-forward-step"></i>
         </button>
-        <button onclick="toggleRepeat()" id="repeatBtn" class="text-zinc-400 hover:text-white text-lg transition">
-          <i class="fa-solid fa-repeat"></i>
-        </button>
       </div>
-
-      <div class="w-full flex items-center justify-between gap-4 mt-7 pt-4 border-t border-zinc-900">
-        <div class="flex items-center gap-2 flex-1">
-          <i class="fa-solid fa-volume-high text-zinc-400 text-xs"></i>
-          <input type="range" id="volumeBar" min="0" max="1" step="0.05" value="1" class="w-full" />
-        </div>
-        <button onclick="cycleSpeed()" id="speedBtn" class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-bold text-emerald-400">
-          1.0x
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Add to Playlist Modal -->
-  <div id="playlistModal" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-4">
-    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-sm w-full p-5">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-base font-bold">Add to Playlist</h3>
-        <button onclick="closePlaylistModal()" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div id="modalPlaylistOptions" class="space-y-2 max-h-60 overflow-y-auto mb-4"></div>
-      <button onclick="createNewPlaylist(true)" class="w-full py-2.5 rounded-xl bg-emerald-500 text-zinc-950 font-bold text-xs">
-        + Create & Add to New Playlist
-      </button>
     </div>
   </div>
 
   <audio id="audioPlayer" crossorigin="anonymous"></audio>
 
   <script>
-    const DEFAULT_LOGO = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23111315'/%3E%3Cpath d='M130 165 Q256 95 382 165' fill='none' stroke='%2322c55e' stroke-width='26' stroke-linecap='round'/%3E%3Cpath d='M162 212 Q256 158 350 212' fill='none' stroke='%2322c55e' stroke-width='24' stroke-linecap='round'/%3E%3Cpath d='M192 255 L320 255 L256 392 Z' fill='none' stroke='%2322c55e' stroke-width='26' stroke-linejoin='round'/%3E%3C/svg%3E";
     const audio = document.getElementById('audioPlayer');
     let currentQueue = [];
     let currentIndex = -1;
-    let isShuffle = false;
-    let isRepeat = false;
-    let speeds = [1.0, 1.25, 1.5, 0.85];
-    let speedIdx = 0;
-
     let likedSongs = JSON.parse(localStorage.getItem('vmusic_liked') || '[]');
+    let customSongs = JSON.parse(localStorage.getItem('vmusic_custom_songs') || '[]');
     let customPlaylists = JSON.parse(localStorage.getItem('vmusic_playlists') || '{"My Favorites": []}');
 
-    const fallbackTracks = [
-      { id: 'fb1', title: 'Kesariya (Studio Preview)', artist: 'Arijit Singh, Pritam', album: 'Brahmastra', artwork: DEFAULT_LOGO, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
-      { id: 'fb2', title: 'Midnight Lo-Fi Chill', artist: 'V-Music Beats', album: 'Late Night Study', artwork: DEFAULT_LOGO, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
-      { id: 'fb3', title: 'Punjabi Bass Boosted', artist: 'Desi Hip-Hop', album: 'V-Beats', artwork: DEFAULT_LOGO, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' }
+    // Full-Length Built-in Catalog (3 to 6 minutes each)
+    const builtInFullTracks = [
+      { id: 'full1', title: 'Midnight Lo-Fi & Chill Beats', artist: 'V-Music Studio', duration: '6:12', artwork: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&q=80', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
+      { id: 'full2', title: 'Rise of a Legend (Epic Theme)', artist: 'V-Beats Orchestra', duration: '7:05', artwork: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&q=80', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
+      { id: 'full3', title: 'Late Night Drive Synthwave', artist: 'Neon Rider', duration: '5:44', artwork: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=80', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' },
+      { id: 'full4', title: 'Deep Focus Study Piano', artist: 'Calm Acoustics', duration: '5:02', artwork: 'https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=600&q=80', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3' },
+      { id: 'full5', title: 'Desi Bass & Trap Mix', artist: 'V-Force Beats', duration: '5:53', artwork: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=80', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3' }
     ];
 
-    async function fetchSongs(query, labelText) {
-      const loader = document.getElementById('loader');
-      const songList = document.getElementById('songList');
-      document.getElementById('sectionTitle').textContent = labelText || `Results for "${query}"`;
+    function getAllHomeTracks() {
+      return [...customSongs, ...builtInFullTracks];
+    }
+
+    function renderHorizontalRow(tracks, containerId) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = tracks.map((t, i) => `
+        <div onclick='playSingleTrack(${JSON.stringify(t).replace(/'/g, "&#39;")})' class="w-44 shrink-0 cursor-pointer group">
+          <div class="relative w-44 h-28 rounded-2xl overflow-hidden bg-zinc-900 border border-white/10">
+            <img src="${t.artwork}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md text-[10px] font-bold text-white">
+              ${t.duration || 'Full'}
+            </span>
+          </div>
+          <h3 class="text-xs font-extrabold text-white mt-2 truncate">${t.title}</h3>
+          <p class="text-[11px] text-zinc-400 truncate">${t.artist}</p>
+        </div>
+      `).join('');
+    }
+
+    // Fetch Full-Length Tracks via Audius Open Music API
+    async function searchFullSongs(query) {
+      const loader = document.getElementById('searchLoader');
+      const list = document.getElementById('searchResultsList');
       loader.classList.remove('hidden');
-      songList.innerHTML = '';
+      list.innerHTML = '';
 
       try {
-        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=25`);
-        const data = await res.json();
-        const tracks = (data.results || []).filter(item => item.previewUrl).map(item => ({
-          id: String(item.trackId),
-          title: item.trackName,
-          artist: item.artistName,
-          album: item.collectionName || 'Single',
-          artwork: item.artworkUrl100.replace('100x100bb', '400x400bb'),
-          url: item.previewUrl
+        const res = await fetch(`https://discoveryprovider.audius.co/v1/tracks/search?query=${encodeURIComponent(query)}&app_name=VMusicApp`);
+        const json = await res.json();
+        const results = (json.data || []).slice(0, 20).map(item => ({
+          id: item.id,
+          title: item.title,
+          artist: item.user?.name || 'Independent Artist',
+          duration: formatTime(item.duration || 180),
+          artwork: item.artwork?.['480x480'] || 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80',
+          url: `https://discoveryprovider.audius.co/v1/tracks/${item.id}/stream?app_name=VMusicApp`
         }));
-        currentQueue = tracks.length ? tracks : fallbackTracks;
-      } catch (err) {
-        currentQueue = fallbackTracks;
-      }
 
-      loader.classList.add('hidden');
-      renderSongList(currentQueue, 'songList');
+        loader.classList.add('hidden');
+        if (!results.length) {
+          list.innerHTML = `<p class="text-center text-xs text-zinc-500 py-8">No full tracks found. Try another keyword!</p>`;
+          return;
+        }
+        currentQueue = results;
+        renderVerticalList(results, 'searchResultsList');
+      } catch (e) {
+        loader.classList.add('hidden');
+        currentQueue = getAllHomeTracks();
+        renderVerticalList(currentQueue, 'searchResultsList');
+      }
     }
 
-    function renderSongList(list, containerId) {
-      const container = document.getElementById(containerId);
-      if (!list.length) {
-        container.innerHTML = `<div class="text-center py-10 text-zinc-500 text-xs">No songs found here yet.</div>`;
+    function renderVerticalList(tracks, containerId) {
+      const box = document.getElementById(containerId);
+      if (!tracks.length) {
+        box.innerHTML = `<p class="text-xs text-zinc-500 py-4">Empty list.</p>`;
         return;
       }
-      container.innerHTML = list.map((track, idx) => {
-        const isCurrent = currentIndex !== -1 && currentQueue[currentIndex]?.id === track.id;
-        const isLiked = likedSongs.some(s => s.id === track.id);
-        return `
-          <div class="flex items-center justify-between gap-3 p-2.5 rounded-2xl ${isCurrent ? 'bg-emerald-500/10 border border-emerald-500/30' : 'bg-zinc-900/70 hover:bg-zinc-800/80 border border-zinc-800/60'} transition">
-            <div onclick="playFromList('${containerId}', ${idx})" class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer">
-              <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0">
-                <img src="${track.artwork}" class="w-full h-full object-cover" />
-                ${isCurrent ? `<div class="absolute inset-0 bg-black/50 flex items-center justify-center gap-0.5"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>` : ''}
-              </div>
-              <div class="min-w-0">
-                <h3 class="text-sm font-bold ${isCurrent ? 'text-emerald-400' : 'text-zinc-100'} truncate">${track.title}</h3>
-                <p class="text-xs text-zinc-400 truncate">${track.artist}</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button onclick="toggleLikeById('${track.id}', '${containerId}', ${idx})" class="w-9 h-9 rounded-full flex items-center justify-center ${isLiked ? 'text-rose-500' : 'text-zinc-400 hover:text-white'}">
-                <i class="fa-${isLiked ? 'solid' : 'regular'} fa-heart text-sm"></i>
-              </button>
-              <button onclick="playFromList('${containerId}', ${idx})" class="w-9 h-9 rounded-full bg-zinc-800 hover:bg-emerald-500 hover:text-zinc-950 text-zinc-200 flex items-center justify-center transition">
-                <i class="fa-solid fa-play text-xs ml-0.5"></i>
-              </button>
+      box.innerHTML = tracks.map((t, idx) => `
+        <div onclick='playSingleTrack(${JSON.stringify(t).replace(/'/g, "&#39;")})' class="flex items-center justify-between gap-3 p-2.5 rounded-2xl bg-[#16161a] hover:bg-zinc-800/80 border border-white/5 cursor-pointer transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${t.artwork}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+            <div class="min-w-0">
+              <h4 class="text-xs font-bold text-white truncate">${t.title}</h4>
+              <p class="text-[11px] text-zinc-400 truncate">${t.artist} • ${t.duration || 'Full'}</p>
             </div>
           </div>
-        `;
-      }).join('');
+          <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white shrink-0">
+            <i class="fa-solid fa-play text-xs ml-0.5"></i>
+          </div>
+        </div>
+      `).join('');
     }
 
-    function playFromList(sourceId, idx) {
-      if (sourceId === 'likedList') currentQueue = [...likedSongs];
-      playTrack(idx);
-    }
-
-    function playTrack(idx) {
-      if (!currentQueue[idx]) return;
-      currentIndex = idx;
-      const track = currentQueue[idx];
+    function playSingleTrack(track) {
+      if (!currentQueue.some(t => t.id === track.id)) {
+        currentQueue.unshift(track);
+      }
+      currentIndex = currentQueue.findIndex(t => t.id === track.id);
       audio.src = track.url;
       audio.play().catch(() => {});
 
+      document.getElementById('miniPlayer').classList.remove('hidden');
       document.getElementById('miniTitle').textContent = track.title;
       document.getElementById('miniArtist').textContent = track.artist;
       document.getElementById('miniArt').src = track.artwork;
 
       document.getElementById('fullTitle').textContent = track.title;
       document.getElementById('fullArtist').textContent = track.artist;
-      document.getElementById('fullAlbum').textContent = track.album;
       document.getElementById('fullArt').src = track.artwork;
 
       updatePlayButtons(true);
-      updateLikeButtons();
-      renderSongList(currentQueue, 'songList');
-      renderLikedList();
+      updateLikeBtn();
+    }
 
-      if ('mediaSession' in navigator) {
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title: track.title,
-          artist: track.artist,
-          album: track.album,
-          artwork: [{ src: track.artwork, sizes: '512x512', type: 'image/png' }]
-        });
-      }
+    function playHeroTrack() {
+      const tracks = getAllHomeTracks();
+      if (tracks.length) playSingleTrack(tracks[0]);
     }
 
     function togglePlay() {
-      if (!audio.src) {
-        if (currentQueue.length) playTrack(0);
-        return;
-      }
-      if (audio.paused) {
-        audio.play();
-        updatePlayButtons(true);
-      } else {
-        audio.pause();
-        updatePlayButtons(false);
-      }
+      if (!audio.src) return;
+      if (audio.paused) { audio.play(); updatePlayButtons(true); }
+      else { audio.pause(); updatePlayButtons(false); }
     }
 
     function updatePlayButtons(playing) {
       const icon = playing ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play ml-0.5"></i>';
       document.getElementById('miniPlayBtn').innerHTML = icon;
       document.getElementById('fullPlayBtn').innerHTML = icon;
-      const art = document.getElementById('fullArt');
-      if (playing) art.classList.remove('album-paused');
-      else art.classList.add('album-paused');
     }
 
     function nextTrack() {
       if (!currentQueue.length) return;
-      if (isShuffle) {
-        playTrack(Math.floor(Math.random() * currentQueue.length));
-      } else {
-        playTrack((currentIndex + 1) % currentQueue.length);
-      }
+      const next = (currentIndex + 1) % currentQueue.length;
+      playSingleTrack(currentQueue[next]);
     }
 
     function prevTrack() {
       if (!currentQueue.length) return;
-      if (audio.currentTime > 3) {
-        audio.currentTime = 0;
-        return;
-      }
-      playTrack((currentIndex - 1 + currentQueue.length) % currentQueue.length);
+      const prev = (currentIndex - 1 + currentQueue.length) % currentQueue.length;
+      playSingleTrack(currentQueue[prev]);
     }
 
-    function playAllCurrent() { if (currentQueue.length) playTrack(0); }
-    function playLikedAll() { if (likedSongs.length) { currentQueue = [...likedSongs]; playTrack(0); } }
-
-    audio.addEventListener('ended', () => {
-      if (isRepeat) { audio.currentTime = 0; audio.play(); }
-      else nextTrack();
-    });
-
+    audio.addEventListener('ended', nextTrack);
     audio.addEventListener('timeupdate', () => {
       if (!audio.duration) return;
       const pct = (audio.currentTime / audio.duration) * 100;
@@ -438,215 +451,135 @@
       if (audio.duration) audio.currentTime = (e.target.value / 100) * audio.duration;
     });
 
-    document.getElementById('volumeBar').addEventListener('input', (e) => {
-      audio.volume = e.target.value;
-    });
-
-    function cycleSpeed() {
-      speedIdx = (speedIdx + 1) % speeds.length;
-      audio.playbackRate = speeds[speedIdx];
-      document.getElementById('speedBtn').textContent = speeds[speedIdx] + 'x';
-    }
-
-    function toggleShuffle() {
-      isShuffle = !isShuffle;
-      document.getElementById('shuffleBtn').className = isShuffle ? 'text-emerald-400 text-lg' : 'text-zinc-400 text-lg';
-    }
-
-    function toggleRepeat() {
-      isRepeat = !isRepeat;
-      document.getElementById('repeatBtn').className = isRepeat ? 'text-emerald-400 text-lg' : 'text-zinc-400 text-lg';
-    }
-
     function formatTime(sec) {
       const m = Math.floor(sec / 60);
       const s = Math.floor(sec % 60);
       return `${m}:${s < 10 ? '0' : ''}${s}`;
     }
 
-    function toggleLikeById(id, sourceId, idx) {
-      const list = sourceId === 'likedList' ? likedSongs : currentQueue;
-      const track = list[idx];
+    function toggleLikeCurrent() {
+      const track = currentQueue[currentIndex];
       if (!track) return;
-      const exists = likedSongs.findIndex(s => s.id === track.id);
-      if (exists > -1) likedSongs.splice(exists, 1);
+      const idx = likedSongs.findIndex(s => s.id === track.id);
+      if (idx > -1) likedSongs.splice(idx, 1);
       else likedSongs.unshift(track);
       localStorage.setItem('vmusic_liked', JSON.stringify(likedSongs));
-      updateLikeButtons();
-      renderSongList(currentQueue, 'songList');
-      renderLikedList();
+      updateLikeBtn();
+      renderLibrary();
     }
 
-    function toggleLikeCurrent() {
-      if (currentIndex === -1 || !currentQueue[currentIndex]) return;
-      toggleLikeById(currentQueue[currentIndex].id, 'songList', currentIndex);
-    }
-
-    function updateLikeButtons() {
-      document.getElementById('likedCount').textContent = likedSongs.length;
-      const cur = currentQueue[currentIndex];
-      const isLiked = cur && likedSongs.some(s => s.id === cur.id);
-      const html = `<i class="fa-${isLiked ? 'solid text-rose-500' : 'regular'} fa-heart"></i>`;
-      document.getElementById('miniLikeBtn').innerHTML = html;
-      document.getElementById('fullLikeBtn').innerHTML = html;
-    }
-
-    function renderLikedList() {
-      document.getElementById('likedCount').textContent = likedSongs.length;
-      renderSongList(likedSongs, 'likedList');
-    }
-
-    function renderPlaylists() {
-      const container = document.getElementById('playlistsContainer');
-      const names = Object.keys(customPlaylists);
-      container.innerHTML = names.map(name => {
-        const songs = customPlaylists[name];
-        return `
-          <div class="p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex items-center justify-between">
-            <div>
-              <h3 class="text-sm font-bold text-white">${name}</h3>
-              <p class="text-xs text-zinc-400 mt-0.5">${songs.length} songs</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="playPlaylist('${name}')" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-zinc-950 text-xs font-bold">
-                <i class="fa-solid fa-play mr-1"></i> Play
-              </button>
-              ${name !== 'My Favorites' ? `<button onclick="deletePlaylist('${name}')" class="w-8 h-8 rounded-xl bg-zinc-800 text-zinc-400 hover:text-rose-400"><i class="fa-solid fa-trash text-xs"></i></button>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function createNewPlaylist(addCurrent = false) {
-      const name = prompt('Enter new playlist name:');
-      if (!name || !name.trim()) return;
-      const clean = name.trim();
-      if (!customPlaylists[clean]) customPlaylists[clean] = [];
-      if (addCurrent && currentQueue[currentIndex]) {
-        customPlaylists[clean].push(currentQueue[currentIndex]);
-        closePlaylistModal();
-      }
-      localStorage.setItem('vmusic_playlists', JSON.stringify(customPlaylists));
-      renderPlaylists();
-    }
-
-    function playPlaylist(name) {
-      const songs = customPlaylists[name] || [];
-      if (!songs.length) { alert('This playlist is empty! Open a song and tap the folder+ icon to add tracks.'); return; }
-      currentQueue = [...songs];
-      playTrack(0);
-    }
-
-    function deletePlaylist(name) {
-      delete customPlaylists[name];
-      localStorage.setItem('vmusic_playlists', JSON.stringify(customPlaylists));
-      renderPlaylists();
-    }
-
-    function openAddToPlaylistModal() {
-      if (currentIndex === -1) return;
-      const modal = document.getElementById('playlistModal');
-      const box = document.getElementById('modalPlaylistOptions');
-      box.innerHTML = Object.keys(customPlaylists).map(name => `
-        <button onclick="addCurrentToPlaylist('${name}')" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold flex justify-between items-center">
-          <span>${name}</span>
-          <span class="text-zinc-400">${customPlaylists[name].length} tracks</span>
-        </button>
-      `).join('');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closePlaylistModal() {
-      const modal = document.getElementById('playlistModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function addCurrentToPlaylist(name) {
+    function updateLikeBtn() {
       const track = currentQueue[currentIndex];
-      if (track && !customPlaylists[name].some(s => s.id === track.id)) {
-        customPlaylists[name].push(track);
-        localStorage.setItem('vmusic_playlists', JSON.stringify(customPlaylists));
-        renderPlaylists();
-      }
-      closePlaylistModal();
+      const liked = track && likedSongs.some(s => s.id === track.id);
+      document.getElementById('fullLikeBtn').innerHTML = `<i class="fa-${liked ? 'solid text-rose-500' : 'regular'} fa-heart"></i>`;
+    }
+
+    function addCustomSongUrl() {
+      const title = document.getElementById('customTitle').value.trim();
+      const artist = document.getElementById('customArtist').value.trim() || 'V-Music Artist';
+      const url = document.getElementById('customUrl').value.trim();
+      if (!title || !url) { alert('Please enter Song Name and MP3 Link!'); return; }
+
+      const newTrack = {
+        id: 'custom-' + Date.now(),
+        title,
+        artist,
+        duration: 'Full',
+        artwork: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=80',
+        url
+      };
+      customSongs.unshift(newTrack);
+      localStorage.setItem('vmusic_custom_songs', JSON.stringify(customSongs));
+      document.getElementById('customTitle').value = '';
+      document.getElementById('customArtist').value = '';
+      document.getElementById('customUrl').value = '';
+      refreshCatalog();
+      switchNav('home');
+      playSingleTrack(newTrack);
     }
 
     document.getElementById('localFileInput').addEventListener('change', (e) => {
       const files = Array.from(e.target.files);
       if (!files.length) return;
-      const localTracks = files.map((file, i) => ({
+      const locals = files.map((f, i) => ({
         id: 'local-' + Date.now() + '-' + i,
-        title: file.name.replace(/\.[^/.]+$/, ""),
-        artist: 'Local Device Audio',
-        album: 'Phone Storage',
-        artwork: DEFAULT_LOGO,
-        url: URL.createObjectURL(file)
+        title: f.name.replace(/\.[^/.]+$/, ""),
+        artist: 'Phone Local MP3',
+        duration: 'Full',
+        artwork: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&q=80',
+        url: URL.createObjectURL(f)
       }));
-      currentQueue = localTracks;
-      document.getElementById('sectionTitle').textContent = `Local Device Songs (${localTracks.length})`;
-      switchTab('discover');
-      renderSongList(currentQueue, 'songList');
-      playTrack(0);
+      currentQueue = locals;
+      renderHorizontalRow(locals, 'continueRow');
+      playSingleTrack(locals[0]);
     });
 
-    function switchTab(tab) {
-      ['discover', 'liked', 'playlists'].forEach(t => {
-        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
-        const btn = document.getElementById('tab-' + t);
-        btn.className = t === tab
-          ? 'tab-btn py-2 rounded-lg text-xs font-bold bg-zinc-800 text-emerald-400 transition'
-          : 'tab-btn py-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition';
+    function switchNav(tab) {
+      ['home', 'search', 'library', 'profile'].forEach(t => {
+        document.getElementById('page-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('nav-' + t);
+        if (t === tab) {
+          btn.className = 'nav-item flex flex-col items-center justify-center py-1 rounded-full bg-[#381828] text-rose-400 transition';
+        } else {
+          btn.className = 'nav-item flex flex-col items-center justify-center py-1 rounded-full text-zinc-300 hover:text-white transition';
+        }
       });
-      if (tab === 'liked') renderLikedList();
-      if (tab === 'playlists') renderPlaylists();
+      if (tab === 'library') renderLibrary();
+      if (tab === 'search' && !document.getElementById('searchResultsList').innerHTML) searchFullSongs('Bollywood');
+    }
+
+    function renderLibrary() {
+      document.getElementById('likedCount').textContent = likedSongs.length;
+      renderVerticalList(likedSongs, 'likedList');
+      const pBox = document.getElementById('playlistsContainer');
+      pBox.innerHTML = Object.keys(customPlaylists).map(name => `
+        <div class="p-3.5 rounded-2xl bg-[#16161a] border border-white/5 flex items-center justify-between">
+          <div>
+            <h4 class="text-xs font-bold text-white">${name}</h4>
+            <p class="text-[11px] text-zinc-400">${customPlaylists[name].length} tracks</p>
+          </div>
+          <button onclick="createNewPlaylist()" class="text-xs text-rose-400 font-bold">Open</button>
+        </div>
+      `).join('');
+    }
+
+    function createNewPlaylist() {
+      const name = prompt('Playlist Name:');
+      if (!name || !name.trim()) return;
+      customPlaylists[name.trim()] = [];
+      localStorage.setItem('vmusic_playlists', JSON.stringify(customPlaylists));
+      renderLibrary();
     }
 
     function openFullPlayer() {
-      const m = document.getElementById('fullPlayerModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      document.getElementById('fullPlayerModal').classList.remove('hidden');
+      document.getElementById('fullPlayerModal').classList.add('flex');
     }
     function closeFullPlayer() {
-      const m = document.getElementById('fullPlayerModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+      document.getElementById('fullPlayerModal').classList.add('hidden');
+      document.getElementById('fullPlayerModal').classList.remove('flex');
     }
 
-    let searchTimer;
-    const searchInput = document.getElementById('searchInput');
-    const clearBtn = document.getElementById('clearSearchBtn');
-    searchInput.addEventListener('input', (e) => {
+    let sTimer;
+    document.getElementById('searchInput').addEventListener('input', (e) => {
       const val = e.target.value.trim();
-      clearBtn.classList.toggle('hidden', !val);
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(() => {
-        if (val) { switchTab('discover'); fetchSongs(val); }
-      }, 450);
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !val);
+      clearTimeout(sTimer);
+      sTimer = setTimeout(() => { if (val) searchFullSongs(val); }, 450);
+    });
+    document.getElementById('clearSearchBtn').addEventListener('click', () => {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
     });
 
-    clearBtn.addEventListener('click', () => {
-      searchInput.value = '';
-      clearBtn.classList.add('hidden');
-      fetchSongs('Arijit Singh hits', 'Trending Hindi Hits');
-    });
+    function refreshCatalog() {
+      const all = getAllHomeTracks();
+      renderHorizontalRow(all, 'continueRow');
+      renderHorizontalRow([...all].reverse(), 'trendingRow');
+      renderHorizontalRow(builtInFullTracks.slice(1), 'chillRow');
+    }
 
-    document.querySelectorAll('.genre-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.genre-btn').forEach(b => {
-          b.className = 'genre-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700';
-        });
-        btn.className = 'genre-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500 text-zinc-950';
-        switchTab('discover');
-        fetchSongs(btn.dataset.query, btn.textContent);
-      });
-    });
-
-    fetchSongs('Arijit Singh hits', 'Trending Hindi Hits');
-    updateLikeButtons();
-    renderPlaylists();
+    refreshCatalog();
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js');
