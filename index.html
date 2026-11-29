@@ -3,239 +3,290 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>V-Music — Pure Music, Zero Ads</title>
+  <title>V-Music</title>
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0a0a0c">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='115' fill='%23111315'/%3E%3Cpath d='M130 165 Q256 95 382 165' fill='none' stroke='%2322c55e' stroke-width='26' stroke-linecap='round'/%3E%3Cpath d='M162 212 Q256 158 350 212' fill='none' stroke='%2322c55e' stroke-width='24' stroke-linecap='round'/%3E%3Cpath d='M192 255 L320 255 L256 392 Z' fill='none' stroke='%2322c55e' stroke-width='26' stroke-linejoin='round'/%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: #0a0a0c; color: #f4f4f5; overflow-x: hidden; user-select: none; }
+    body { background: #000000; color: #ffffff; overflow-x: hidden; user-select: none; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .floating-nav {
-      background: rgba(28, 25, 29, 0.90);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    .yt-gradient-card {
+      background: linear-gradient(135deg, #2a2438 0%, #5c255c 52%, #9e3f33 100%);
     }
-    .glass-bar {
-      background: rgba(24, 24, 27, 0.94);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+    .station-gradient {
+      background: linear-gradient(135deg, #ff512f 0%, #dd2476 50%, #ff758c 100%);
+    }
+    .mini-glass {
+      background: rgba(34, 34, 38, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .nav-bar-bg {
+      background: #0d0d0f;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
     input[type=range] { -webkit-appearance: none; background: transparent; }
     input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 99px; background: #27272a; }
-    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 14px; width: 14px; border-radius: 50%; background: #e11d48; margin-top: -5px; cursor: pointer; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 14px; width: 14px; border-radius: 50%; background: #ffffff; margin-top: -5px; cursor: pointer; }
   </style>
 </head>
-<body class="pb-40">
+<body class="pb-36">
 
-  <!-- Top Sleek Status / Update Bar -->
-  <div id="topUpdateBar" class="sticky top-0 z-30 bg-[#1a181c]/95 backdrop-blur-md border-b border-white/5 px-4 py-2.5 flex items-center justify-between gap-2">
-    <div class="flex items-center gap-2.5 min-w-0">
-      <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-        <i class="fa-solid fa-music text-emerald-400 text-xs"></i>
-      </div>
-      <div class="min-w-0">
-        <p class="text-xs font-bold text-white truncate">V-Music 3.0 • Hindi & English Full</p>
-        <p class="text-[10px] text-zinc-400 truncate">320kbps Full Songs • Zero Ads</p>
+  <!-- TOP HEADER (Exact OuterTune / YouTube Music Style) -->
+  <header class="sticky top-0 z-30 bg-black/90 backdrop-blur-md px-4 pt-3 pb-2 flex items-center justify-between">
+    <!-- Left Custom Curved Bars + V-Music Logo -->
+    <div onclick="switchTab('home')" class="flex items-center gap-2.5 cursor-pointer">
+      <svg viewBox="0 0 64 48" class="w-8 h-6 text-white" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round">
+        <path d="M6 12 Q32 6 54 14" />
+        <path d="M8 25 Q32 20 56 26" />
+        <path d="M10 38 Q32 34 52 38" />
+      </svg>
+      <span class="text-lg font-extrabold tracking-tight">V-Music</span>
+    </div>
+
+    <!-- Right Profile / Local MP3 Icon -->
+    <div class="flex items-center gap-2">
+      <label class="cursor-pointer w-9 h-9 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white" title="Play Phone MP3">
+        <i class="fa-solid fa-folder-open text-xs"></i>
+        <input type="file" id="localFileInput" accept="audio/*" multiple class="hidden" />
+      </label>
+      <button onclick="openAddSongModal()" class="w-9 h-9 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white">
+        <i class="fa-solid fa-user text-xs"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- TAB 1: HOME -->
+  <main id="view-home" class="max-w-3xl mx-auto px-4 pt-2 space-y-6">
+
+    <!-- Top Gradient Banner Card (Like Screenshot "Sign in to YouTube Music") -->
+    <div id="welcomeCard" class="yt-gradient-card rounded-3xl p-5 shadow-2xl relative overflow-hidden">
+      <h2 class="text-xl font-extrabold text-white tracking-tight">V-Music Unlimited • Zero Ads</h2>
+      <p class="text-xs text-white/80 mt-1">Full Hindi, English & Punjabi songs • Background play</p>
+      <div class="flex items-center gap-2.5 mt-4">
+        <button onclick="switchTab('search')" class="bg-white text-black font-bold text-xs px-4 py-2.5 rounded-full flex items-center gap-2 shadow-md active:scale-95 transition">
+          <span class="w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-black">V</span>
+          <span>Search Full Songs</span>
+        </button>
+        <button onclick="playStationMix()" class="bg-black/35 text-white font-bold text-xs px-4 py-2.5 rounded-full border border-white/15">
+          Start Radio
+        </button>
       </div>
     </div>
-    <div class="flex items-center gap-2 shrink-0">
-      <button onclick="loadHomeFeeds()" class="px-3.5 py-1.5 rounded-full bg-[#4c1d3d] hover:bg-[#6b2152] text-pink-200 text-xs font-bold transition">
-        Refresh
-      </button>
-      <button onclick="document.getElementById('topUpdateBar').remove()" class="w-7 h-7 rounded-full flex items-center justify-center text-zinc-400 hover:text-white">
-        <i class="fa-solid fa-xmark text-sm"></i>
-      </button>
-    </div>
-  </div>
 
-  <!-- TAB 1: HOME VIEW -->
-  <main id="page-home" class="max-w-3xl mx-auto">
-    
-    <!-- Hero Featured Spotlight Banner -->
-    <section class="relative w-full h-[340px] sm:h-[380px] overflow-hidden">
-      <img id="heroImg" src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900&q=85" class="w-full h-full object-cover object-center" />
-      <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c]/55 to-transparent"></div>
-      
-      <!-- Top Brand Pill on Hero -->
-      <div class="absolute top-4 left-4 flex items-center gap-2 bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
-        <svg viewBox="0 0 512 512" class="w-4 h-4">
-          <path d="M125 165 Q256 90 387 165" fill="none" stroke="#22c55e" stroke-width="34" stroke-linecap="round"/>
-          <path d="M160 212 Q256 155 352 212" fill="none" stroke="#22c55e" stroke-width="32" stroke-linecap="round"/>
-          <path d="M190 256 L322 256 L256 396 Z" fill="none" stroke="#22c55e" stroke-width="34" stroke-linejoin="round"/>
-        </svg>
-        <span class="text-xs font-extrabold tracking-wide text-white">V-MUSIC</span>
+    <!-- SECTION: Top Picks for You (Large Vertical Portrait Cards like Screenshot) -->
+    <section>
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xl font-extrabold tracking-tight text-white">Top Picks for You</h2>
+        <button onclick="loadAllHomeMusic()" class="text-xs font-bold text-zinc-400 hover:text-white">Refresh</button>
       </div>
 
-      <!-- Hero Bottom Center Content -->
-      <div class="absolute bottom-5 inset-x-4 flex flex-col items-center text-center">
-        <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-bold uppercase tracking-widest mb-2">
-          Top Trending Full Song
-        </span>
-        <h1 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight line-clamp-1">
-          Arijit Singh & Bollywood Hits
-        </h1>
-        <p id="heroSubtitle" class="text-xs text-zinc-300 mt-1 line-clamp-1">
-          Hindi • English • Punjabi • Zero Ads
-        </p>
-        <div class="flex items-center gap-3 mt-4">
-          <button onclick="playHeroTrack()" class="px-7 py-2.5 rounded-full bg-white text-zinc-950 font-extrabold text-xs flex items-center gap-2 shadow-xl hover:scale-105 transition">
-            <i class="fa-solid fa-play"></i> Play Now
-          </button>
-          <label class="cursor-pointer px-4 py-2.5 rounded-full bg-white/15 backdrop-blur-md text-white font-bold text-xs border border-white/15 hover:bg-white/25 transition">
-            <i class="fa-solid fa-folder-open mr-1"></i> Local MP3
-            <input type="file" id="localFileInput" accept="audio/*" multiple class="hidden" />
-          </label>
+      <div id="topPicksRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-1">
+        <!-- Large Poster Card 1 + Station Card will render here -->
+        <div class="w-56 h-72 rounded-2xl bg-zinc-900 animate-pulse shrink-0"></div>
+        <div class="w-56 h-72 rounded-2xl station-gradient p-5 flex flex-col justify-end shrink-0">
+          <p class="text-xs text-white/85 font-medium">Made for You</p>
+          <h3 class="text-lg font-extrabold text-white">Your Station</h3>
         </div>
       </div>
     </section>
 
-    <!-- Row 1: Bollywood & Hindi Full Hits -->
-    <section class="px-4 mt-4">
+    <!-- SECTION: Albums & singles (Square Cards Row like Screenshot) -->
+    <section>
       <div class="flex items-center justify-between mb-3">
-        <h2 class="text-base font-extrabold text-white tracking-tight">Trending Hindi Hits</h2>
-        <button onclick="openCategorySearch('Arijit Singh')" class="text-xs font-bold text-rose-400">See All</button>
+        <h2 class="text-xl font-extrabold tracking-tight text-white">Albums & singles</h2>
+        <button onclick="quickSearch('Bollywood hits')" class="text-xs font-bold text-zinc-400">More</button>
       </div>
-      <div id="hindiRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2">
-        <p class="text-xs text-zinc-500">Loading Hindi full songs...</p>
-      </div>
+      <div id="albumsRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-1"></div>
     </section>
 
-    <!-- Row 2: English Pop & International Hits -->
-    <section class="px-4 mt-6">
+    <!-- SECTION: English Global Hits -->
+    <section>
       <div class="flex items-center justify-between mb-3">
-        <h2 class="text-base font-extrabold text-white tracking-tight">English Pop & Global</h2>
-        <button onclick="openCategorySearch('English hits')" class="text-xs font-bold text-rose-400">See All</button>
+        <h2 class="text-xl font-extrabold tracking-tight text-white">English Hits</h2>
+        <button onclick="quickSearch('English pop hits')" class="text-xs font-bold text-zinc-400">More</button>
       </div>
-      <div id="englishRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2">
-        <p class="text-xs text-zinc-500">Loading English full songs...</p>
-      </div>
-    </section>
-
-    <!-- Row 3: Punjabi & Party Beats -->
-    <section class="px-4 mt-6">
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="text-base font-extrabold text-white tracking-tight">Punjabi & Party Beats</h2>
-        <button onclick="openCategorySearch('Punjabi hits')" class="text-xs font-bold text-rose-400">See All</button>
-      </div>
-      <div id="punjabiRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2">
-        <p class="text-xs text-zinc-500">Loading Punjabi full songs...</p>
-      </div>
+      <div id="englishRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-1"></div>
     </section>
 
   </main>
 
-  <!-- TAB 2: SEARCH VIEW -->
-  <main id="page-search" class="hidden max-w-3xl mx-auto px-4 pt-5">
-    <h1 class="text-xl font-extrabold text-white mb-3">Search Hindi & English Songs</h1>
+  <!-- TAB 2: EXPLORE -->
+  <main id="view-explore" class="hidden max-w-3xl mx-auto px-4 pt-3 space-y-5">
+    <h1 class="text-2xl font-extrabold">Explore</h1>
+    <div class="grid grid-cols-2 gap-3">
+      <button onclick="quickSearch('Arijit Singh')" class="p-4 rounded-2xl bg-zinc-900 border border-white/10 text-left font-bold text-sm border-l-4 border-l-rose-500">Hindi Romance</button>
+      <button onclick="quickSearch('English Pop 2026')" class="p-4 rounded-2xl bg-zinc-900 border border-white/10 text-left font-bold text-sm border-l-4 border-l-emerald-500">English Charts</button>
+      <button onclick="quickSearch('Punjabi Hits')" class="p-4 rounded-2xl bg-zinc-900 border border-white/10 text-left font-bold text-sm border-l-4 border-l-amber-500">Punjabi Beats</button>
+      <button onclick="quickSearch('Anuv Jain')" class="p-4 rounded-2xl bg-zinc-900 border border-white/10 text-left font-bold text-sm border-l-4 border-l-sky-500">Indie & Chill</button>
+      <button onclick="quickSearch('Bengali Songs')" class="p-4 rounded-2xl bg-zinc-900 border border-white/10 text-left font-bold text-sm border-l-4 border-l-purple-500">Bengali Hits</button>
+      <button onclick="quickSearch('Hindi Lofi')" class="p-4 rounded-2xl bg-zinc-900 border border-white/10 text-left font-bold text-sm border-l-4 border-l-pink-500">Lo-Fi Night</button>
+    </div>
+    <div>
+      <h2 class="text-lg font-extrabold mb-3">Trending Now</h2>
+      <div id="exploreList" class="space-y-2.5"></div>
+    </div>
+  </main>
+
+  <!-- TAB 3: RADIO -->
+  <main id="view-radio" class="hidden max-w-3xl mx-auto px-4 pt-3 space-y-4">
+    <h1 class="text-2xl font-extrabold">V-Music Radio</h1>
+    <div onclick="playStationMix()" class="station-gradient rounded-3xl p-6 cursor-pointer shadow-xl">
+      <span class="text-xs font-bold uppercase tracking-wider bg-black/30 px-3 py-1 rounded-full">Non-Stop Mix</span>
+      <h2 class="text-2xl font-extrabold mt-3">Your Personal Station</h2>
+      <p class="text-xs text-white/90 mt-1">Continuous Hindi + English full songs with zero ads</p>
+      <button class="mt-4 bg-white text-black font-extrabold text-xs px-5 py-2.5 rounded-full">
+        <i class="fa-solid fa-play mr-1"></i> Play Station
+      </button>
+    </div>
+    <div id="radioQueueList" class="space-y-2"></div>
+  </main>
+
+  <!-- TAB 4: LIBRARY -->
+  <main id="view-library" class="hidden max-w-3xl mx-auto px-4 pt-3 space-y-4">
+    <div class="flex items-center justify-between">
+      <h1 class="text-2xl font-extrabold">Library</h1>
+      <button onclick="openAddSongModal()" class="bg-white text-black text-xs font-extrabold px-3.5 py-2 rounded-full">+ Add Song</button>
+    </div>
+    <p class="text-xs text-zinc-400 font-bold uppercase tracking-wider">Liked Songs (<span id="likedCount">0</span>)</p>
+    <div id="likedList" class="space-y-2.5"></div>
+  </main>
+
+  <!-- TAB 5: SEARCH -->
+  <main id="view-search" class="hidden max-w-3xl mx-auto px-4 pt-3">
     <div class="relative mb-4">
       <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 text-sm"></i>
       <input
         id="searchInput"
         type="text"
-        placeholder="Type song name: Kesariya, Shape of You, Tum Hi Ho..."
-        class="w-full bg-[#18181b] border border-white/10 focus:border-rose-500 rounded-full pl-11 pr-10 py-3 text-sm text-white placeholder-zinc-500 outline-none"
+        placeholder="Search songs, artists (Jo Tum Mere Ho, King, English...)"
+        class="w-full bg-zinc-900 border border-white/10 focus:border-white rounded-full pl-11 pr-10 py-3 text-sm text-white placeholder-zinc-500 outline-none"
       />
       <button id="clearSearchBtn" class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
 
-    <!-- Quick Genre Chips -->
-    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-3 mb-2">
-      <button onclick="searchFullSongs('Arijit Singh')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">Arijit Singh</button>
-      <button onclick="searchFullSongs('Bollywood 2025')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">Bollywood Hits</button>
-      <button onclick="searchFullSongs('English Pop')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">English Hits</button>
-      <button onclick="searchFullSongs('Sidhu Moose Wala')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">Punjabi</button>
-      <button onclick="searchFullSongs('Bengali Songs')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">Bengali</button>
-      <button onclick="searchFullSongs('Hindi Lofi')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">Hindi Lo-Fi</button>
-    </div>
-
     <div id="searchLoader" class="hidden py-12 text-center">
-      <i class="fa-solid fa-circle-notch fa-spin text-2xl text-rose-500"></i>
-      <p class="text-xs text-zinc-400 mt-2">Searching full Hindi & English tracks...</p>
+      <i class="fa-solid fa-circle-notch fa-spin text-2xl text-white"></i>
+      <p class="text-xs text-zinc-400 mt-2">Finding full-length songs...</p>
     </div>
 
-    <div id="searchResultsList" class="space-y-2.5"></div>
+    <div id="searchResults" class="space-y-2.5"></div>
   </main>
 
-  <!-- TAB 3: LIBRARY VIEW -->
-  <main id="page-library" class="hidden max-w-3xl mx-auto px-4 pt-5">
-    <div class="flex items-center justify-between mb-4">
-      <h1 class="text-xl font-extrabold text-white">Your Library</h1>
-      <button onclick="createNewPlaylist()" class="px-3.5 py-1.5 rounded-full bg-rose-600 text-white text-xs font-bold">
-        + Playlist
+  <!-- FLOATING MINI PLAYER BAR (Exact Screenshot Look: "Jo Tum Mere Ho - Anuv Jain") -->
+  <div id="miniPlayer" class="hidden fixed bottom-[72px] inset-x-2.5 z-40 max-w-2xl mx-auto mini-glass rounded-2xl px-3 py-2 shadow-2xl border border-white/10">
+    <div class="flex items-center justify-between gap-3">
+      <div onclick="openFullPlayer()" class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer">
+        <img id="miniArt" src="" class="w-11 h-11 rounded-xl object-cover shrink-0 bg-zinc-800" />
+        <div class="min-w-0">
+          <h4 id="miniTitle" class="text-sm font-bold text-white truncate">Jo Tum Mere Ho</h4>
+          <p id="miniArtist" class="text-xs text-zinc-400 truncate">Anuv Jain</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 pr-1 shrink-0">
+        <button onclick="togglePlay()" id="miniPlayBtn" class="w-9 h-9 flex items-center justify-center text-white text-lg">
+          <i class="fa-solid fa-play"></i>
+        </button>
+        <button onclick="nextTrack()" class="w-9 h-9 flex items-center justify-center text-white text-lg">
+          <i class="fa-solid fa-forward-fast"></i>
+        </button>
+      </div>
+    </div>
+    <div class="w-full h-0.5 bg-white/15 rounded-full overflow-hidden mt-1.5">
+      <div id="miniProgress" class="h-full bg-white w-0"></div>
+    </div>
+  </div>
+
+  <!-- 5-TAB BOTTOM NAVIGATION BAR (Exact Screenshot: Home, Explore, Radio, Library, Search) -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 nav-bar-bg px-2 py-1.5">
+    <div class="max-w-2xl mx-auto grid grid-cols-5 items-center text-center">
+      <button onclick="switchTab('home')" id="tab-home" class="flex flex-col items-center justify-center py-1">
+        <div class="pill-bg px-4 py-1 rounded-full bg-zinc-800 text-white">
+          <i class="fa-solid fa-house text-sm"></i>
+        </div>
+        <span class="text-[10px] font-bold text-white mt-0.5">Home</span>
+      </button>
+      <button onclick="switchTab('explore')" id="tab-explore" class="flex flex-col items-center justify-center py-1 text-zinc-400">
+        <div class="pill-bg px-4 py-1 rounded-full">
+          <i class="fa-solid fa-table-cells-large text-sm"></i>
+        </div>
+        <span class="text-[10px] font-medium mt-0.5">Explore</span>
+      </button>
+      <button onclick="switchTab('radio')" id="tab-radio" class="flex flex-col items-center justify-center py-1 text-zinc-400">
+        <div class="pill-bg px-4 py-1 rounded-full">
+          <i class="fa-solid fa-tower-broadcast text-sm"></i>
+        </div>
+        <span class="text-[10px] font-medium mt-0.5">Radio</span>
+      </button>
+      <button onclick="switchTab('library')" id="tab-library" class="flex flex-col items-center justify-center py-1 text-zinc-400">
+        <div class="pill-bg px-4 py-1 rounded-full">
+          <i class="fa-solid fa-layer-group text-sm"></i>
+        </div>
+        <span class="text-[10px] font-medium mt-0.5">Library</span>
+      </button>
+      <button onclick="switchTab('search')" id="tab-search" class="flex flex-col items-center justify-center py-1 text-zinc-400">
+        <div class="pill-bg px-4 py-1 rounded-full">
+          <i class="fa-solid fa-magnifying-glass text-sm"></i>
+        </div>
+        <span class="text-[10px] font-medium mt-0.5">Search</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- FULL SCREEN PLAYER MODAL -->
+  <div id="fullPlayerModal" class="fixed inset-0 z-50 bg-black hidden flex-col justify-between p-6">
+    <div class="max-w-md mx-auto w-full flex items-center justify-between">
+      <button onclick="closeFullPlayer()" class="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-white">
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <span class="text-xs font-bold text-zinc-400">NOW PLAYING • FULL SONG</span>
+      <button onclick="toggleLikeCurrent()" id="fullLikeBtn" class="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-white">
+        <i class="fa-regular fa-heart"></i>
       </button>
     </div>
 
-    <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5">Liked Songs (<span id="likedCount">0</span>)</h2>
-    <div id="likedList" class="space-y-2.5 mb-6"></div>
+    <div class="max-w-md mx-auto w-full flex flex-col items-center my-auto">
+      <img id="fullArt" src="" class="w-72 h-72 rounded-3xl object-cover shadow-2xl border border-white/10" />
+      <div class="w-full mt-7">
+        <h2 id="fullTitle" class="text-2xl font-extrabold text-white truncate">Song Title</h2>
+        <p id="fullArtist" class="text-sm text-zinc-400 mt-1 truncate">Artist</p>
+      </div>
 
-    <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5">Playlists</h2>
-    <div id="playlistsContainer" class="space-y-2.5"></div>
-  </main>
-
-  <!-- TAB 4: PROFILE & ADD SONG VIEW -->
-  <main id="page-profile" class="hidden max-w-3xl mx-auto px-4 pt-6">
-    <div class="bg-[#16161a] border border-white/10 rounded-3xl p-5 text-center">
-      <div class="w-20 h-20 rounded-full mx-auto bg-gradient-to-tr from-rose-500 to-emerald-500 p-0.5">
-        <div class="w-full h-full rounded-full bg-[#111315] flex items-center justify-center">
-          <svg viewBox="0 0 512 512" class="w-11 h-11">
-            <path d="M125 165 Q256 90 387 165" fill="none" stroke="#22c55e" stroke-width="30" stroke-linecap="round"/>
-            <path d="M160 212 Q256 155 352 212" fill="none" stroke="#22c55e" stroke-width="28" stroke-linecap="round"/>
-            <path d="M190 256 L322 256 L256 396 Z" fill="none" stroke="#22c55e" stroke-width="30" stroke-linejoin="round"/>
-          </svg>
+      <div class="w-full mt-6">
+        <input type="range" id="seekBar" value="0" min="0" max="100" class="w-full" />
+        <div class="flex justify-between text-xs text-zinc-400 mt-1">
+          <span id="currentTimeEl">0:00</span>
+          <span id="durationEl">0:00</span>
         </div>
       </div>
-      <h2 class="text-lg font-extrabold text-white mt-3">V-Music Studio</h2>
-      <p class="text-xs text-zinc-400">Hindi & English Full Songs • Zero Ads</p>
-    </div>
 
-    <div class="bg-[#16161a] border border-white/10 rounded-3xl p-5 mt-4">
-      <h3 class="text-sm font-extrabold text-white mb-1">Add Custom Full Song (MP3 Link)</h3>
-      <p class="text-[11px] text-zinc-400 mb-3">Paste any direct .mp3 link to add a song manually:</p>
-      <div class="space-y-2.5">
-        <input id="customTitle" type="text" placeholder="Song Name" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none" />
-        <input id="customArtist" type="text" placeholder="Artist Name" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none" />
-        <input id="customUrl" type="url" placeholder="Direct MP3 Link (https://...mp3)" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none" />
-        <button onclick="addCustomSongUrl()" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition">
-          + Add Full Song Now
+      <div class="w-full flex items-center justify-center gap-7 mt-6">
+        <button onclick="prevTrack()" class="w-12 h-12 rounded-full bg-zinc-900 flex items-center justify-center text-white text-xl">
+          <i class="fa-solid fa-backward-step"></i>
         </button>
-      </div>
-    </div>
-  </main>
-
-  <!-- Compact Floating Mini Player -->
-  <div id="miniPlayer" class="hidden fixed bottom-24 inset-x-3 z-40 max-w-md mx-auto glass-bar border border-white/10 rounded-2xl px-3.5 py-2 shadow-2xl">
-    <div class="flex items-center justify-between gap-2.5">
-      <div onclick="openFullPlayer()" class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
-        <img id="miniArt" src="" class="w-10 h-10 rounded-xl object-cover shrink-0" />
-        <div class="min-w-0">
-          <h4 id="miniTitle" class="text-xs font-bold text-white truncate">Song Title</h4>
-          <p id="miniArtist" class="text-[10px] text-zinc-400 truncate">Artist</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="togglePlay()" id="miniPlayBtn" class="w-9 h-9 rounded-full bg-white text-zinc-950 flex items-center justify-center text-xs">
-          <i class="fa-solid fa-play ml-0.5"></i>
+        <button onclick="togglePlay()" id="fullPlayBtn" class="w-16 h-16 rounded-full bg-white text-black flex items-center justify-center text-2xl shadow-xl">
+          <i class="fa-solid fa-play ml-1"></i>
         </button>
-        <button onclick="nextTrack()" class="w-8 h-8 rounded-full text-zinc-300 flex items-center justify-center text-xs">
+        <button onclick="nextTrack()" class="w-12 h-12 rounded-full bg-zinc-900 flex items-center justify-center text-white text-xl">
           <i class="fa-solid fa-forward-step"></i>
         </button>
       </div>
     </div>
-    <div class="w-full h-0.5 bg-white/10 rounded-full overflow-hidden mt-1.5">
-      <div id="miniProgress" class="h-full bg-rose-500 w-0"></div>
-    </div>
   </div>
 
-  <!-- FLOATING PILL BOTTOM NAVIGATION -->
-  <nav class="fixed bottom-4 inset-x-4 z-40 max-w-md mx-auto floating-nav rounded-full px-3 py-2 border border-white/10">
-    <div class="grid grid-cols-4 items-center text-center">
-      <button onclick="switchNav('home')" id="nav-home" class="nav-item flex flex-col items-center justify-center py-1 rounded-full bg-[#381828] text-rose-400 transition">
-        <i class="fa-solid fa-house text-base"></i>
+  <!-- ADD CUSTOM SONG MODAL -->
+  <div id="addSongModal" class="fixed inset-0 z-50 bg-black/85 hidden items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-white/10 rounded-3xl max-w-sm w-full p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-extrabold">Add Custom Full Song</h3>
+        <button onclick="closeAddSongModal()" class="text-zinc-400"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="space-y-2.5">
+        <input id="custom
