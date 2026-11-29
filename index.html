@@ -38,7 +38,7 @@
     </div>
 
     <div class="flex items-center gap-2">
-      <label class="cursor-pointer w-9 h-9 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white" title="Open Local MP3">
+      <label class="cursor-pointer w-9 h-9 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white" title="Open Phone MP3">
         <i class="fa-solid fa-folder-open text-xs"></i>
         <input type="file" id="localFileInput" accept="audio/*" multiple class="hidden" />
       </label>
@@ -51,14 +51,13 @@
   <!-- TAB 1: HOME -->
   <main id="view-home" class="max-w-3xl mx-auto px-4 pt-2 space-y-6">
 
-    <!-- Top Gradient Banner Card -->
     <div class="yt-gradient-card rounded-3xl p-5 shadow-2xl">
       <h2 class="text-xl font-extrabold text-white tracking-tight">V-Music Unlimited • Zero Ads</h2>
-      <p class="text-xs text-white/80 mt-1">Hindi, English & Punjabi songs • Instant Play</p>
+      <p class="text-xs text-white/80 mt-1">Hindi, English & Punjabi full songs • Background play</p>
       <div class="flex items-center gap-2.5 mt-4">
         <button id="heroSearchBtn" class="bg-white text-black font-bold text-xs px-4 py-2.5 rounded-full flex items-center gap-2 shadow-md active:scale-95 transition">
           <span class="w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-black">V</span>
-          <span>Search Songs</span>
+          <span>Search Full Songs</span>
         </button>
         <button id="heroRadioBtn" class="bg-black/35 text-white font-bold text-xs px-4 py-2.5 rounded-full border border-white/15">
           Start Radio
@@ -66,7 +65,7 @@
       </div>
     </div>
 
-    <!-- SECTION: Top Picks for You -->
+    <!-- Top Picks for You -->
     <section>
       <div class="flex items-center justify-between mb-3">
         <h2 class="text-xl font-extrabold tracking-tight text-white">Top Picks for You</h2>
@@ -75,7 +74,7 @@
       <div id="topPicksRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-1"></div>
     </section>
 
-    <!-- SECTION: Albums & singles (Hindi Hits) -->
+    <!-- Albums & singles (Hindi Hits) -->
     <section>
       <div class="flex items-center justify-between mb-3">
         <h2 class="text-xl font-extrabold tracking-tight text-white">Albums & singles</h2>
@@ -84,7 +83,7 @@
       <div id="albumsRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-1"></div>
     </section>
 
-    <!-- SECTION: English Hits -->
+    <!-- English Hits -->
     <section>
       <div class="flex items-center justify-between mb-3">
         <h2 class="text-xl font-extrabold tracking-tight text-white">English Hits</h2>
@@ -118,7 +117,7 @@
     <div id="radioCardBtn" class="station-gradient rounded-3xl p-6 cursor-pointer shadow-xl">
       <span class="text-xs font-bold uppercase tracking-wider bg-black/30 px-3 py-1 rounded-full">Non-Stop Mix</span>
       <h2 class="text-2xl font-extrabold mt-3">Your Personal Station</h2>
-      <p class="text-xs text-white/90 mt-1">Continuous Hindi + English songs with zero ads</p>
+      <p class="text-xs text-white/90 mt-1">Continuous Hindi + English full songs with zero ads</p>
       <span class="inline-block mt-4 bg-white text-black font-extrabold text-xs px-5 py-2.5 rounded-full">
         <i class="fa-solid fa-play mr-1"></i> Play Station
       </span>
@@ -143,7 +142,7 @@
       <input
         id="searchInput"
         type="text"
-        placeholder="Search any Hindi or English song..."
+        placeholder="Search Hindi & English full songs..."
         class="w-full bg-zinc-900 border border-white/15 focus:border-white rounded-full pl-11 pr-10 py-3 text-sm text-white placeholder-zinc-500 outline-none"
       />
       <button id="clearSearchBtn" class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400">
@@ -161,7 +160,7 @@
 
     <div id="searchLoader" class="hidden py-10 text-center">
       <i class="fa-solid fa-circle-notch fa-spin text-2xl text-white"></i>
-      <p class="text-xs text-zinc-400 mt-2">Searching songs...</p>
+      <p class="text-xs text-zinc-400 mt-2">Searching full-length songs...</p>
     </div>
 
     <div id="searchResults" class="space-y-2.5"></div>
@@ -250,188 +249,4 @@
         <input type="range" id="seekBar" value="0" min="0" max="100" class="w-full" />
         <div class="flex justify-between text-xs text-zinc-400 mt-1">
           <span id="currentTimeEl">0:00</span>
-          <span id="durationEl">0:00</span>
-        </div>
-      </div>
-
-      <div class="w-full flex items-center justify-center gap-7 mt-6">
-        <button id="fullPrevBtn" class="w-12 h-12 rounded-full bg-zinc-900 flex items-center justify-center text-white text-xl">
-          <i class="fa-solid fa-backward-step"></i>
-        </button>
-        <button id="fullPlayBtn" class="w-16 h-16 rounded-full bg-white text-black flex items-center justify-center text-2xl shadow-xl">
-          <i class="fa-solid fa-play ml-1"></i>
-        </button>
-        <button id="fullNextBtn" class="w-12 h-12 rounded-full bg-zinc-900 flex items-center justify-center text-white text-xl">
-          <i class="fa-solid fa-forward-step"></i>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ADD CUSTOM SONG MODAL -->
-  <div id="addSongModal" class="fixed inset-0 z-50 bg-black/85 hidden items-center justify-center p-4">
-    <div class="bg-zinc-900 border border-white/10 rounded-3xl max-w-sm w-full p-5">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-base font-extrabold">Add Custom Full Song</h3>
-        <button id="closeAddBtn" class="text-zinc-400"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="space-y-2.5">
-        <input id="customTitle" type="text" placeholder="Song Name" class="w-full bg-black border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none" />
-        <input id="customArtist" type="text" placeholder="Artist Name" class="w-full bg-black border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none" />
-        <input id="customUrl" type="url" placeholder="Direct MP3 URL (https://...mp3)" class="w-full bg-black border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none" />
-        <button id="saveCustomBtn" class="w-full py-2.5 rounded-full bg-white text-black font-extrabold text-xs">Save & Play</button>
-      </div>
-    </div>
-  </div>
-
-  <audio id="audioPlayer" preload="auto"></audio>
-
-  <script>
-    // Force Clear Old Broken Service Worker Caches
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(regs => {
-        regs.forEach(r => r.unregister());
-      });
-    }
-
-    const audio = document.getElementById('audioPlayer');
-    const trackStore = {};
-    let currentQueue = [];
-    let currentIndex = -1;
-    let likedSongs = JSON.parse(localStorage.getItem('vmusic_liked') || '[]');
-    let customSongs = JSON.parse(localStorage.getItem('vmusic_custom') || '[]');
-
-    const instantCatalog = [
-      { id: 'v1', title: 'KING', artist: 'Arijit Singh & V-Beats', year: '2026', duration: '6:12', artwork: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=500&q=80', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
-      { id: 'v2', title: 'Midnight Lo-Fi Hindi Chill', artist: 'Arijit Vibe', year: '2026', duration: '7:05', artwork: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500&q=80', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
-      { id: 'v3', title: 'Starboy Night Drive', artist: 'Global Synth', year: '2026', duration: '5:44', artwork: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500&q=80', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' },
-      { id: 'v4', title: 'Jo Tum Mere Ho (Acoustic)', artist: 'Indie Soul', year: '2026', duration: '5:02', artwork: 'https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=500&q=80', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3' },
-      { id: 'v5', title: 'Desi Bass & Trap Anthem', artist: 'Punjabi Studio', year: '2026', duration: '5:53', artwork: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&q=80', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3' }
-    ];
-
-    function registerTracks(list) {
-      list.forEach(t => { trackStore[t.id] = t; });
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return m + ':' + (s < 10 ? '0' : '') + s;
-    }
-
-    async function searchMusic(query) {
-      let results = [];
-      try {
-        const res = await fetch('https://itunes.apple.com/search?term=' + encodeURIComponent(query) + '&media=music&entity=song&limit=20');
-        if (res.ok) {
-          const data = await res.json();
-          results = (data.results || []).filter(i => i.previewUrl).map(i => ({
-            id: 'it-' + i.trackId,
-            title: i.trackName,
-            artist: i.artistName,
-            year: (i.releaseDate || '2026').slice(0, 4),
-            duration: 'HQ Audio',
-            artwork: i.artworkUrl100.replace('100x100bb', '500x500bb'),
-            url: i.previewUrl
-          }));
-        }
-      } catch (e) {}
-
-      if (!results.length) {
-        results = instantCatalog;
-      }
-      registerTracks(results);
-      return results;
-    }
-
-    function playById(id) {
-      const track = trackStore[id];
-      if (!track) return;
-
-      if (!currentQueue.some(t => t.id === track.id)) {
-        currentQueue.unshift(track);
-      }
-      currentIndex = currentQueue.findIndex(t => t.id === track.id);
-
-      audio.pause();
-      audio.src = track.url;
-      audio.load();
-      const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(err => console.log('Playback:', err));
-      }
-
-      document.getElementById('miniPlayer').classList.remove('hidden');
-      document.getElementById('miniTitle').textContent = track.title;
-      document.getElementById('miniArtist').textContent = track.artist;
-      document.getElementById('miniArt').src = track.artwork;
-
-      document.getElementById('fullTitle').textContent = track.title;
-      document.getElementById('fullArtist').textContent = track.artist;
-      document.getElementById('fullArt').src = track.artwork;
-
-      updatePlayUI(true);
-      updateLikeUI();
-    }
-
-    function renderTopPicks(tracks) {
-      registerTracks(tracks);
-      const row = document.getElementById('topPicksRow');
-      const featured = tracks[0] || instantCatalog[0];
-
-      let html = `
-        <div data-play-id="${featured.id}" class="play-card relative w-56 h-72 rounded-2xl overflow-hidden shrink-0 cursor-pointer bg-zinc-900 border border-white/10">
-          <img src="${featured.artwork}" class="w-full h-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
-          <div class="absolute bottom-3.5 left-3.5 right-3.5">
-            <p class="text-[11px] text-zinc-300 truncate">New from ${escapeHtml(featured.artist)}</p>
-            <h3 class="text-lg font-extrabold text-white uppercase tracking-tight truncate">${escapeHtml(featured.title)}</h3>
-            <p class="text-[11px] text-zinc-400">Single • ${escapeHtml(featured.year || '2026')}</p>
-          </div>
-        </div>
-        <div id="stationTileBtn" class="w-56 h-72 rounded-2xl station-gradient p-5 flex flex-col justify-end shrink-0 cursor-pointer">
-          <p class="text-xs text-white/90 font-medium">Made for You</p>
-          <h3 class="text-xl font-extrabold text-white mt-0.5">Your Station</h3>
-        </div>
-      `;
-
-      tracks.slice(1, 6).forEach(t => {
-        html += `
-          <div data-play-id="${t.id}" class="play-card relative w-56 h-72 rounded-2xl overflow-hidden shrink-0 cursor-pointer bg-zinc-900 border border-white/10">
-            <img src="${t.artwork}" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent"></div>
-            <div class="absolute bottom-3.5 left-3.5 right-3.5">
-              <p class="text-[11px] text-zinc-300 truncate">${escapeHtml(t.artist)}</p>
-              <h3 class="text-base font-extrabold text-white truncate">${escapeHtml(t.title)}</h3>
-              <p class="text-[11px] text-zinc-400">${escapeHtml(t.duration)}</p>
-            </div>
-          </div>
-        `;
-      });
-
-      row.innerHTML = html;
-      const stBtn = document.getElementById('stationTileBtn');
-      if (stBtn) stBtn.onclick = () => { if (currentQueue.length) playById(currentQueue[0].id); };
-    }
-
-    function renderSquareRow(tracks, containerId) {
-      registerTracks(tracks);
-      const row = document.getElementById(containerId);
-      row.innerHTML = tracks.map(t => `
-        <div data-play-id="${t.id}" class="play-card w-36 shrink-0 cursor-pointer">
-          <img src="${t.artwork}" class="w-36 h-36 rounded-2xl object-cover bg-zinc-900 border border-white/10" />
-          <h4 class="text-xs font-bold text-white mt-2 truncate">${escapeHtml(t.title)}</h4>
-          <p class="text-[11px] text-zinc-400 truncate">${escapeHtml(t.artist)}</p>
-        </div>
-      `).join('');
-    }
-
-    function renderVerticalList(tracks, containerId) {
-      registerTracks(tracks);
-      const box = document.getElementById(containerId);
-      if (!tracks.length) {
-        box.innerHTML = '<p class="text-xs text-
+          <span id="durationEl">0:
