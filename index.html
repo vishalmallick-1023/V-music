@@ -16,19 +16,16 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .floating-nav {
-      background: rgba(28, 25, 29, 0.88);
+      background: rgba(28, 25, 29, 0.90);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     .glass-bar {
-      background: rgba(24, 24, 27, 0.92);
+      background: rgba(24, 24, 27, 0.94);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
     }
-    .album-spin { animation: spin 18s linear infinite; }
-    .album-paused { animation-play-state: paused; }
-    @keyframes spin { 100% { transform: rotate(360deg); } }
     input[type=range] { -webkit-appearance: none; background: transparent; }
     input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 99px; background: #27272a; }
     input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 14px; width: 14px; border-radius: 50%; background: #e11d48; margin-top: -5px; cursor: pointer; }
@@ -36,20 +33,20 @@
 </head>
 <body class="pb-40">
 
-  <!-- Top Sleek Status / Update Bar (Like Screenshot) -->
+  <!-- Top Sleek Status / Update Bar -->
   <div id="topUpdateBar" class="sticky top-0 z-30 bg-[#1a181c]/95 backdrop-blur-md border-b border-white/5 px-4 py-2.5 flex items-center justify-between gap-2">
     <div class="flex items-center gap-2.5 min-w-0">
       <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-        <i class="fa-solid fa-cloud-arrow-down text-white text-xs"></i>
+        <i class="fa-solid fa-music text-emerald-400 text-xs"></i>
       </div>
       <div class="min-w-0">
-        <p class="text-xs font-bold text-white truncate">V-Music 2.0 • Full Songs</p>
-        <p class="text-[10px] text-zinc-400 truncate">Zero Ads • Unlimited Streaming</p>
+        <p class="text-xs font-bold text-white truncate">V-Music 3.0 • Hindi & English Full</p>
+        <p class="text-[10px] text-zinc-400 truncate">320kbps Full Songs • Zero Ads</p>
       </div>
     </div>
     <div class="flex items-center gap-2 shrink-0">
-      <button onclick="refreshCatalog()" class="px-3.5 py-1.5 rounded-full bg-[#4c1d3d] hover:bg-[#6b2152] text-pink-200 text-xs font-bold transition">
-        Sync
+      <button onclick="loadHomeFeeds()" class="px-3.5 py-1.5 rounded-full bg-[#4c1d3d] hover:bg-[#6b2152] text-pink-200 text-xs font-bold transition">
+        Refresh
       </button>
       <button onclick="document.getElementById('topUpdateBar').remove()" class="w-7 h-7 rounded-full flex items-center justify-center text-zinc-400 hover:text-white">
         <i class="fa-solid fa-xmark text-sm"></i>
@@ -66,7 +63,7 @@
       <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c]/55 to-transparent"></div>
       
       <!-- Top Brand Pill on Hero -->
-      <div class="absolute top-4 left-4 flex items-center gap-2 bg-black/45 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
+      <div class="absolute top-4 left-4 flex items-center gap-2 bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
         <svg viewBox="0 0 512 512" class="w-4 h-4">
           <path d="M125 165 Q256 90 387 165" fill="none" stroke="#22c55e" stroke-width="34" stroke-linecap="round"/>
           <path d="M160 212 Q256 155 352 212" fill="none" stroke="#22c55e" stroke-width="32" stroke-linecap="round"/>
@@ -78,13 +75,13 @@
       <!-- Hero Bottom Center Content -->
       <div class="absolute bottom-5 inset-x-4 flex flex-col items-center text-center">
         <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-bold uppercase tracking-widest mb-2">
-          Featured Full Track
+          Top Trending Full Song
         </span>
         <h1 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight line-clamp-1">
-          Midnight Lo-Fi & Chill Beats
+          Arijit Singh & Bollywood Hits
         </h1>
         <p id="heroSubtitle" class="text-xs text-zinc-300 mt-1 line-clamp-1">
-          Full Length • Studio Quality • Zero Ads
+          Hindi • English • Punjabi • Zero Ads
         </p>
         <div class="flex items-center gap-3 mt-4">
           <button onclick="playHeroTrack()" class="px-7 py-2.5 rounded-full bg-white text-zinc-950 font-extrabold text-xs flex items-center gap-2 shadow-xl hover:scale-105 transition">
@@ -98,43 +95,50 @@
       </div>
     </section>
 
-    <!-- Row 1: Continue Listening (Horizontal Cards like Screenshot) -->
+    <!-- Row 1: Bollywood & Hindi Full Hits -->
     <section class="px-4 mt-4">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="text-base font-extrabold text-white tracking-tight">Continue Listening</h2>
-        <span class="text-[11px] text-zinc-400 font-semibold">Full Tracks</span>
+        <h2 class="text-base font-extrabold text-white tracking-tight">Trending Hindi Hits</h2>
+        <button onclick="openCategorySearch('Arijit Singh')" class="text-xs font-bold text-rose-400">See All</button>
       </div>
-      <div id="continueRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2"></div>
+      <div id="hindiRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2">
+        <p class="text-xs text-zinc-500">Loading Hindi full songs...</p>
+      </div>
     </section>
 
-    <!-- Row 2: Trending Now (Horizontal Cards) -->
+    <!-- Row 2: English Pop & International Hits -->
     <section class="px-4 mt-6">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="text-base font-extrabold text-white tracking-tight">Trending Full Hits</h2>
-        <button onclick="switchNav('search')" class="text-xs font-bold text-rose-400">See All</button>
+        <h2 class="text-base font-extrabold text-white tracking-tight">English Pop & Global</h2>
+        <button onclick="openCategorySearch('English hits')" class="text-xs font-bold text-rose-400">See All</button>
       </div>
-      <div id="trendingRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2"></div>
+      <div id="englishRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2">
+        <p class="text-xs text-zinc-500">Loading English full songs...</p>
+      </div>
     </section>
 
-    <!-- Row 3: Chill & Lo-Fi Vibes -->
+    <!-- Row 3: Punjabi & Party Beats -->
     <section class="px-4 mt-6">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="text-base font-extrabold text-white tracking-tight">Electronic & Bass</h2>
+        <h2 class="text-base font-extrabold text-white tracking-tight">Punjabi & Party Beats</h2>
+        <button onclick="openCategorySearch('Punjabi hits')" class="text-xs font-bold text-rose-400">See All</button>
       </div>
-      <div id="chillRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2"></div>
+      <div id="punjabiRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2">
+        <p class="text-xs text-zinc-500">Loading Punjabi full songs...</p>
+      </div>
     </section>
 
   </main>
 
   <!-- TAB 2: SEARCH VIEW -->
   <main id="page-search" class="hidden max-w-3xl mx-auto px-4 pt-5">
-    <h1 class="text-xl font-extrabold text-white mb-3">Search Full Songs</h1>
+    <h1 class="text-xl font-extrabold text-white mb-3">Search Hindi & English Songs</h1>
     <div class="relative mb-4">
       <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 text-sm"></i>
       <input
         id="searchInput"
         type="text"
-        placeholder="Search any song, artist, remix, lofi..."
+        placeholder="Type song name: Kesariya, Shape of You, Tum Hi Ho..."
         class="w-full bg-[#18181b] border border-white/10 focus:border-rose-500 rounded-full pl-11 pr-10 py-3 text-sm text-white placeholder-zinc-500 outline-none"
       />
       <button id="clearSearchBtn" class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400">
@@ -144,16 +148,17 @@
 
     <!-- Quick Genre Chips -->
     <div class="flex gap-2 overflow-x-auto no-scrollbar pb-3 mb-2">
-      <button onclick="searchFullSongs('Bollywood')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">Bollywood</button>
-      <button onclick="searchFullSongs('Lofi')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">Lo-Fi Chill</button>
-      <button onclick="searchFullSongs('Punjabi')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">Punjabi</button>
-      <button onclick="searchFullSongs('Hip Hop')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">Hip-Hop</button>
-      <button onclick="searchFullSongs('Electronic')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">Electronic</button>
+      <button onclick="searchFullSongs('Arijit Singh')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">Arijit Singh</button>
+      <button onclick="searchFullSongs('Bollywood 2025')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">Bollywood Hits</button>
+      <button onclick="searchFullSongs('English Pop')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">English Hits</button>
+      <button onclick="searchFullSongs('Sidhu Moose Wala')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">Punjabi</button>
+      <button onclick="searchFullSongs('Bengali Songs')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">Bengali</button>
+      <button onclick="searchFullSongs('Hindi Lofi')" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">Hindi Lo-Fi</button>
     </div>
 
     <div id="searchLoader" class="hidden py-12 text-center">
       <i class="fa-solid fa-circle-notch fa-spin text-2xl text-rose-500"></i>
-      <p class="text-xs text-zinc-400 mt-2">Searching full-length tracks...</p>
+      <p class="text-xs text-zinc-400 mt-2">Searching full Hindi & English tracks...</p>
     </div>
 
     <div id="searchResultsList" class="space-y-2.5"></div>
@@ -188,16 +193,15 @@
         </div>
       </div>
       <h2 class="text-lg font-extrabold text-white mt-3">V-Music Studio</h2>
-      <p class="text-xs text-zinc-400">100% Free • Ad-Free • Full-Length Audio</p>
+      <p class="text-xs text-zinc-400">Hindi & English Full Songs • Zero Ads</p>
     </div>
 
-    <!-- Add Custom Full Song Form (For Admin/User) -->
     <div class="bg-[#16161a] border border-white/10 rounded-3xl p-5 mt-4">
-      <h3 class="text-sm font-extrabold text-white mb-1">Add Custom Full Song (MP3 URL)</h3>
-      <p class="text-[11px] text-zinc-400 mb-3">Paste any direct .mp3 link to add a full song to your app:</p>
+      <h3 class="text-sm font-extrabold text-white mb-1">Add Custom Full Song (MP3 Link)</h3>
+      <p class="text-[11px] text-zinc-400 mb-3">Paste any direct .mp3 link to add a song manually:</p>
       <div class="space-y-2.5">
-        <input id="customTitle" type="text" placeholder="Song Name (e.g. Tum Hi Ho Full)" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none" />
-        <input id="customArtist" type="text" placeholder="Artist Name (e.g. Arijit Singh)" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none" />
+        <input id="customTitle" type="text" placeholder="Song Name" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none" />
+        <input id="customArtist" type="text" placeholder="Artist Name" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none" />
         <input id="customUrl" type="url" placeholder="Direct MP3 Link (https://...mp3)" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none" />
         <button onclick="addCustomSongUrl()" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition">
           + Add Full Song Now
@@ -206,7 +210,7 @@
     </div>
   </main>
 
-  <!-- Compact Floating Mini Player (Above Bottom Nav) -->
+  <!-- Compact Floating Mini Player -->
   <div id="miniPlayer" class="hidden fixed bottom-24 inset-x-3 z-40 max-w-md mx-auto glass-bar border border-white/10 rounded-2xl px-3.5 py-2 shadow-2xl">
     <div class="flex items-center justify-between gap-2.5">
       <div onclick="openFullPlayer()" class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
@@ -230,360 +234,8 @@
     </div>
   </div>
 
-  <!-- FLOATING PILL BOTTOM NAVIGATION (Exact Screenshot Style: Home, Search, Library, Profile) -->
+  <!-- FLOATING PILL BOTTOM NAVIGATION -->
   <nav class="fixed bottom-4 inset-x-4 z-40 max-w-md mx-auto floating-nav rounded-full px-3 py-2 border border-white/10">
     <div class="grid grid-cols-4 items-center text-center">
       <button onclick="switchNav('home')" id="nav-home" class="nav-item flex flex-col items-center justify-center py-1 rounded-full bg-[#381828] text-rose-400 transition">
         <i class="fa-solid fa-house text-base"></i>
-        <span class="text-[10px] font-bold mt-0.5">Home</span>
-      </button>
-      <button onclick="switchNav('search')" id="nav-search" class="nav-item flex flex-col items-center justify-center py-1 rounded-full text-zinc-300 hover:text-white transition">
-        <i class="fa-solid fa-magnifying-glass text-base"></i>
-        <span class="text-[10px] font-semibold mt-0.5">Search</span>
-      </button>
-      <button onclick="switchNav('library')" id="nav-library" class="nav-item flex flex-col items-center justify-center py-1 rounded-full text-zinc-300 hover:text-white transition">
-        <i class="fa-solid fa-layer-group text-base"></i>
-        <span class="text-[10px] font-semibold mt-0.5">Library</span>
-      </button>
-      <button onclick="switchNav('profile')" id="nav-profile" class="nav-item flex flex-col items-center justify-center py-1 rounded-full text-zinc-300 hover:text-white transition">
-        <div class="w-4 h-4 rounded-full bg-white mb-0.5"></div>
-        <span class="text-[10px] font-semibold">Profile</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Full-Screen Now Playing Modal -->
-  <div id="fullPlayerModal" class="fixed inset-0 z-50 bg-[#0a0a0c] hidden flex-col justify-between p-6">
-    <div class="max-w-md mx-auto w-full flex items-center justify-between">
-      <button onclick="closeFullPlayer()" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white">
-        <i class="fa-solid fa-chevron-down"></i>
-      </button>
-      <span class="text-[10px] uppercase tracking-widest text-rose-400 font-bold">Full Track • Zero Ads</span>
-      <button onclick="toggleLikeCurrent()" id="fullLikeBtn" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white">
-        <i class="fa-regular fa-heart"></i>
-      </button>
-    </div>
-
-    <div class="max-w-md mx-auto w-full flex flex-col items-center my-auto">
-      <img id="fullArt" src="" class="w-64 h-64 sm:w-72 sm:h-72 rounded-3xl object-cover shadow-2xl border border-white/10" />
-      <div class="w-full text-center mt-6">
-        <h2 id="fullTitle" class="text-xl font-extrabold text-white truncate">Track Name</h2>
-        <p id="fullArtist" class="text-xs text-zinc-400 mt-1">Artist Name</p>
-      </div>
-
-      <div class="w-full mt-6">
-        <input type="range" id="seekBar" value="0" min="0" max="100" class="w-full" />
-        <div class="flex justify-between text-[11px] text-zinc-400 mt-1">
-          <span id="currentTimeEl">0:00</span>
-          <span id="durationEl">0:00</span>
-        </div>
-      </div>
-
-      <div class="w-full flex items-center justify-center gap-6 mt-6">
-        <button onclick="prevTrack()" class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white text-lg">
-          <i class="fa-solid fa-backward-step"></i>
-        </button>
-        <button onclick="togglePlay()" id="fullPlayBtn" class="w-16 h-16 rounded-full bg-white text-zinc-950 flex items-center justify-center text-2xl shadow-xl">
-          <i class="fa-solid fa-play ml-1"></i>
-        </button>
-        <button onclick="nextTrack()" class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white text-lg">
-          <i class="fa-solid fa-forward-step"></i>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <audio id="audioPlayer" crossorigin="anonymous"></audio>
-
-  <script>
-    const audio = document.getElementById('audioPlayer');
-    let currentQueue = [];
-    let currentIndex = -1;
-    let likedSongs = JSON.parse(localStorage.getItem('vmusic_liked') || '[]');
-    let customSongs = JSON.parse(localStorage.getItem('vmusic_custom_songs') || '[]');
-    let customPlaylists = JSON.parse(localStorage.getItem('vmusic_playlists') || '{"My Favorites": []}');
-
-    // Full-Length Built-in Catalog (3 to 6 minutes each)
-    const builtInFullTracks = [
-      { id: 'full1', title: 'Midnight Lo-Fi & Chill Beats', artist: 'V-Music Studio', duration: '6:12', artwork: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&q=80', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
-      { id: 'full2', title: 'Rise of a Legend (Epic Theme)', artist: 'V-Beats Orchestra', duration: '7:05', artwork: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&q=80', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
-      { id: 'full3', title: 'Late Night Drive Synthwave', artist: 'Neon Rider', duration: '5:44', artwork: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=80', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' },
-      { id: 'full4', title: 'Deep Focus Study Piano', artist: 'Calm Acoustics', duration: '5:02', artwork: 'https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=600&q=80', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3' },
-      { id: 'full5', title: 'Desi Bass & Trap Mix', artist: 'V-Force Beats', duration: '5:53', artwork: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=80', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3' }
-    ];
-
-    function getAllHomeTracks() {
-      return [...customSongs, ...builtInFullTracks];
-    }
-
-    function renderHorizontalRow(tracks, containerId) {
-      const box = document.getElementById(containerId);
-      box.innerHTML = tracks.map((t, i) => `
-        <div onclick='playSingleTrack(${JSON.stringify(t).replace(/'/g, "&#39;")})' class="w-44 shrink-0 cursor-pointer group">
-          <div class="relative w-44 h-28 rounded-2xl overflow-hidden bg-zinc-900 border border-white/10">
-            <img src="${t.artwork}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-            <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md text-[10px] font-bold text-white">
-              ${t.duration || 'Full'}
-            </span>
-          </div>
-          <h3 class="text-xs font-extrabold text-white mt-2 truncate">${t.title}</h3>
-          <p class="text-[11px] text-zinc-400 truncate">${t.artist}</p>
-        </div>
-      `).join('');
-    }
-
-    // Fetch Full-Length Tracks via Audius Open Music API
-    async function searchFullSongs(query) {
-      const loader = document.getElementById('searchLoader');
-      const list = document.getElementById('searchResultsList');
-      loader.classList.remove('hidden');
-      list.innerHTML = '';
-
-      try {
-        const res = await fetch(`https://discoveryprovider.audius.co/v1/tracks/search?query=${encodeURIComponent(query)}&app_name=VMusicApp`);
-        const json = await res.json();
-        const results = (json.data || []).slice(0, 20).map(item => ({
-          id: item.id,
-          title: item.title,
-          artist: item.user?.name || 'Independent Artist',
-          duration: formatTime(item.duration || 180),
-          artwork: item.artwork?.['480x480'] || 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80',
-          url: `https://discoveryprovider.audius.co/v1/tracks/${item.id}/stream?app_name=VMusicApp`
-        }));
-
-        loader.classList.add('hidden');
-        if (!results.length) {
-          list.innerHTML = `<p class="text-center text-xs text-zinc-500 py-8">No full tracks found. Try another keyword!</p>`;
-          return;
-        }
-        currentQueue = results;
-        renderVerticalList(results, 'searchResultsList');
-      } catch (e) {
-        loader.classList.add('hidden');
-        currentQueue = getAllHomeTracks();
-        renderVerticalList(currentQueue, 'searchResultsList');
-      }
-    }
-
-    function renderVerticalList(tracks, containerId) {
-      const box = document.getElementById(containerId);
-      if (!tracks.length) {
-        box.innerHTML = `<p class="text-xs text-zinc-500 py-4">Empty list.</p>`;
-        return;
-      }
-      box.innerHTML = tracks.map((t, idx) => `
-        <div onclick='playSingleTrack(${JSON.stringify(t).replace(/'/g, "&#39;")})' class="flex items-center justify-between gap-3 p-2.5 rounded-2xl bg-[#16161a] hover:bg-zinc-800/80 border border-white/5 cursor-pointer transition">
-          <div class="flex items-center gap-3 min-w-0">
-            <img src="${t.artwork}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
-            <div class="min-w-0">
-              <h4 class="text-xs font-bold text-white truncate">${t.title}</h4>
-              <p class="text-[11px] text-zinc-400 truncate">${t.artist} • ${t.duration || 'Full'}</p>
-            </div>
-          </div>
-          <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white shrink-0">
-            <i class="fa-solid fa-play text-xs ml-0.5"></i>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function playSingleTrack(track) {
-      if (!currentQueue.some(t => t.id === track.id)) {
-        currentQueue.unshift(track);
-      }
-      currentIndex = currentQueue.findIndex(t => t.id === track.id);
-      audio.src = track.url;
-      audio.play().catch(() => {});
-
-      document.getElementById('miniPlayer').classList.remove('hidden');
-      document.getElementById('miniTitle').textContent = track.title;
-      document.getElementById('miniArtist').textContent = track.artist;
-      document.getElementById('miniArt').src = track.artwork;
-
-      document.getElementById('fullTitle').textContent = track.title;
-      document.getElementById('fullArtist').textContent = track.artist;
-      document.getElementById('fullArt').src = track.artwork;
-
-      updatePlayButtons(true);
-      updateLikeBtn();
-    }
-
-    function playHeroTrack() {
-      const tracks = getAllHomeTracks();
-      if (tracks.length) playSingleTrack(tracks[0]);
-    }
-
-    function togglePlay() {
-      if (!audio.src) return;
-      if (audio.paused) { audio.play(); updatePlayButtons(true); }
-      else { audio.pause(); updatePlayButtons(false); }
-    }
-
-    function updatePlayButtons(playing) {
-      const icon = playing ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play ml-0.5"></i>';
-      document.getElementById('miniPlayBtn').innerHTML = icon;
-      document.getElementById('fullPlayBtn').innerHTML = icon;
-    }
-
-    function nextTrack() {
-      if (!currentQueue.length) return;
-      const next = (currentIndex + 1) % currentQueue.length;
-      playSingleTrack(currentQueue[next]);
-    }
-
-    function prevTrack() {
-      if (!currentQueue.length) return;
-      const prev = (currentIndex - 1 + currentQueue.length) % currentQueue.length;
-      playSingleTrack(currentQueue[prev]);
-    }
-
-    audio.addEventListener('ended', nextTrack);
-    audio.addEventListener('timeupdate', () => {
-      if (!audio.duration) return;
-      const pct = (audio.currentTime / audio.duration) * 100;
-      document.getElementById('miniProgress').style.width = `${pct}%`;
-      document.getElementById('seekBar').value = pct;
-      document.getElementById('currentTimeEl').textContent = formatTime(audio.currentTime);
-      document.getElementById('durationEl').textContent = formatTime(audio.duration);
-    });
-
-    document.getElementById('seekBar').addEventListener('input', (e) => {
-      if (audio.duration) audio.currentTime = (e.target.value / 100) * audio.duration;
-    });
-
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${m}:${s < 10 ? '0' : ''}${s}`;
-    }
-
-    function toggleLikeCurrent() {
-      const track = currentQueue[currentIndex];
-      if (!track) return;
-      const idx = likedSongs.findIndex(s => s.id === track.id);
-      if (idx > -1) likedSongs.splice(idx, 1);
-      else likedSongs.unshift(track);
-      localStorage.setItem('vmusic_liked', JSON.stringify(likedSongs));
-      updateLikeBtn();
-      renderLibrary();
-    }
-
-    function updateLikeBtn() {
-      const track = currentQueue[currentIndex];
-      const liked = track && likedSongs.some(s => s.id === track.id);
-      document.getElementById('fullLikeBtn').innerHTML = `<i class="fa-${liked ? 'solid text-rose-500' : 'regular'} fa-heart"></i>`;
-    }
-
-    function addCustomSongUrl() {
-      const title = document.getElementById('customTitle').value.trim();
-      const artist = document.getElementById('customArtist').value.trim() || 'V-Music Artist';
-      const url = document.getElementById('customUrl').value.trim();
-      if (!title || !url) { alert('Please enter Song Name and MP3 Link!'); return; }
-
-      const newTrack = {
-        id: 'custom-' + Date.now(),
-        title,
-        artist,
-        duration: 'Full',
-        artwork: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=80',
-        url
-      };
-      customSongs.unshift(newTrack);
-      localStorage.setItem('vmusic_custom_songs', JSON.stringify(customSongs));
-      document.getElementById('customTitle').value = '';
-      document.getElementById('customArtist').value = '';
-      document.getElementById('customUrl').value = '';
-      refreshCatalog();
-      switchNav('home');
-      playSingleTrack(newTrack);
-    }
-
-    document.getElementById('localFileInput').addEventListener('change', (e) => {
-      const files = Array.from(e.target.files);
-      if (!files.length) return;
-      const locals = files.map((f, i) => ({
-        id: 'local-' + Date.now() + '-' + i,
-        title: f.name.replace(/\.[^/.]+$/, ""),
-        artist: 'Phone Local MP3',
-        duration: 'Full',
-        artwork: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&q=80',
-        url: URL.createObjectURL(f)
-      }));
-      currentQueue = locals;
-      renderHorizontalRow(locals, 'continueRow');
-      playSingleTrack(locals[0]);
-    });
-
-    function switchNav(tab) {
-      ['home', 'search', 'library', 'profile'].forEach(t => {
-        document.getElementById('page-' + t).classList.toggle('hidden', t !== tab);
-        const btn = document.getElementById('nav-' + t);
-        if (t === tab) {
-          btn.className = 'nav-item flex flex-col items-center justify-center py-1 rounded-full bg-[#381828] text-rose-400 transition';
-        } else {
-          btn.className = 'nav-item flex flex-col items-center justify-center py-1 rounded-full text-zinc-300 hover:text-white transition';
-        }
-      });
-      if (tab === 'library') renderLibrary();
-      if (tab === 'search' && !document.getElementById('searchResultsList').innerHTML) searchFullSongs('Bollywood');
-    }
-
-    function renderLibrary() {
-      document.getElementById('likedCount').textContent = likedSongs.length;
-      renderVerticalList(likedSongs, 'likedList');
-      const pBox = document.getElementById('playlistsContainer');
-      pBox.innerHTML = Object.keys(customPlaylists).map(name => `
-        <div class="p-3.5 rounded-2xl bg-[#16161a] border border-white/5 flex items-center justify-between">
-          <div>
-            <h4 class="text-xs font-bold text-white">${name}</h4>
-            <p class="text-[11px] text-zinc-400">${customPlaylists[name].length} tracks</p>
-          </div>
-          <button onclick="createNewPlaylist()" class="text-xs text-rose-400 font-bold">Open</button>
-        </div>
-      `).join('');
-    }
-
-    function createNewPlaylist() {
-      const name = prompt('Playlist Name:');
-      if (!name || !name.trim()) return;
-      customPlaylists[name.trim()] = [];
-      localStorage.setItem('vmusic_playlists', JSON.stringify(customPlaylists));
-      renderLibrary();
-    }
-
-    function openFullPlayer() {
-      document.getElementById('fullPlayerModal').classList.remove('hidden');
-      document.getElementById('fullPlayerModal').classList.add('flex');
-    }
-    function closeFullPlayer() {
-      document.getElementById('fullPlayerModal').classList.add('hidden');
-      document.getElementById('fullPlayerModal').classList.remove('flex');
-    }
-
-    let sTimer;
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-      const val = e.target.value.trim();
-      document.getElementById('clearSearchBtn').classList.toggle('hidden', !val);
-      clearTimeout(sTimer);
-      sTimer = setTimeout(() => { if (val) searchFullSongs(val); }, 450);
-    });
-    document.getElementById('clearSearchBtn').addEventListener('click', () => {
-      document.getElementById('searchInput').value = '';
-      document.getElementById('clearSearchBtn').classList.add('hidden');
-    });
-
-    function refreshCatalog() {
-      const all = getAllHomeTracks();
-      renderHorizontalRow(all, 'continueRow');
-      renderHorizontalRow([...all].reverse(), 'trendingRow');
-      renderHorizontalRow(builtInFullTracks.slice(1), 'chillRow');
-    }
-
-    refreshCatalog();
-
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js');
-    }
-  </script>
-</body>
-</html>
