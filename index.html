@@ -6,6 +6,7 @@
   <title>V-Music — Pure Music, Zero Ads</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#10b981">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='115' fill='%23111315'/%3E%3Cpath d='M130 165 Q256 95 382 165' fill='none' stroke='%2322c55e' stroke-width='26' stroke-linecap='round'/%3E%3Cpath d='M162 212 Q256 158 350 212' fill='none' stroke='%2322c55e' stroke-width='24' stroke-linecap='round'/%3E%3Cpath d='M192 255 L320 255 L256 392 Z' fill='none' stroke='%2322c55e' stroke-width='26' stroke-linejoin='round'/%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,27 +16,32 @@
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 99px; }
-    .glass { background: rgba(24, 24, 27, 0.85); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    .glass { background: rgba(24, 24, 27, 0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
     .album-spin { animation: spin 18s linear infinite; }
     .album-paused { animation-play-state: paused; }
     @keyframes spin { 100% { transform: rotate(360deg); } }
-    .eq-bar { width: 3px; background: #10b981; border-radius: 2px; animation: eq 0.8s ease-in-out infinite alternate; }
+    .eq-bar { width: 3px; background: #22c55e; border-radius: 2px; animation: eq 0.8s ease-in-out infinite alternate; }
     .eq-bar:nth-child(2) { animation-delay: 0.2s; }
     .eq-bar:nth-child(3) { animation-delay: 0.4s; }
     @keyframes eq { 0% { height: 4px; } 100% { height: 14px; } }
     input[type=range] { -webkit-appearance: none; background: transparent; }
     input[type=range]::-webkit-slider-runnable-track { height: 5px; border-radius: 99px; background: #27272a; }
-    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 14px; width: 14px; border-radius: 50%; background: #10b981; margin-top: -4.5px; cursor: pointer; box-shadow: 0 0 10px rgba(16,185,129,0.6); }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 14px; width: 14px; border-radius: 50%; background: #22c55e; margin-top: -4.5px; cursor: pointer; box-shadow: 0 0 10px rgba(34,197,94,0.6); }
   </style>
 </head>
 <body class="pb-36">
 
-  <!-- Top Header -->
+  <!-- Top Header with Custom Spotify-Style V Logo -->
   <header class="sticky top-0 z-30 glass border-b border-zinc-800/80 px-4 py-3">
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-          <i class="fa-solid fa-wave-square text-zinc-950 text-base"></i>
+      <div class="flex items-center gap-3">
+        <!-- Custom Spotify-Style Green V Logo -->
+        <div class="w-10 h-10 rounded-2xl bg-[#111315] border border-emerald-500/40 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
+          <svg viewBox="0 0 512 512" class="w-8 h-8">
+            <path d="M125 165 Q256 90 387 165" fill="none" stroke="#22c55e" stroke-width="30" stroke-linecap="round"/>
+            <path d="M160 212 Q256 155 352 212" fill="none" stroke="#22c55e" stroke-width="28" stroke-linecap="round"/>
+            <path d="M190 256 L322 256 L256 396 Z" fill="none" stroke="#22c55e" stroke-width="30" stroke-linejoin="round"/>
+          </svg>
         </div>
         <div>
           <h1 class="text-base font-extrabold tracking-tight leading-none flex items-center gap-1.5">
@@ -144,7 +150,7 @@
 
       <div class="flex items-center justify-between gap-3">
         <div onclick="openFullPlayer()" class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer">
-          <img id="miniArt" src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=200&q=80" class="w-11 h-11 rounded-xl object-cover border border-zinc-700 shrink-0" />
+          <img id="miniArt" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23111315'/%3E%3Cpath d='M130 165 Q256 95 382 165' fill='none' stroke='%2322c55e' stroke-width='26' stroke-linecap='round'/%3E%3Cpath d='M162 212 Q256 158 350 212' fill='none' stroke='%2322c55e' stroke-width='24' stroke-linecap='round'/%3E%3Cpath d='M192 255 L320 255 L256 392 Z' fill='none' stroke='%2322c55e' stroke-width='26' stroke-linejoin='round'/%3E%3C/svg%3E" class="w-11 h-11 rounded-xl object-cover border border-emerald-500/30 shrink-0" />
           <div class="min-w-0">
             <h4 id="miniTitle" class="text-sm font-bold text-white truncate">Select a song to play</h4>
             <p id="miniArtist" class="text-xs text-zinc-400 truncate">V-Music Ad-Free Player</p>
@@ -186,7 +192,7 @@
 
     <div class="max-w-md mx-auto w-full flex flex-col items-center my-auto">
       <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full p-2 bg-gradient-to-tr from-emerald-500/30 via-zinc-800 to-teal-500/30 shadow-2xl shadow-emerald-500/10">
-        <img id="fullArt" src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=400&q=80" class="w-full h-full rounded-full object-cover album-spin album-paused border-4 border-zinc-900" />
+        <img id="fullArt" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23111315'/%3E%3Cpath d='M130 165 Q256 95 382 165' fill='none' stroke='%2322c55e' stroke-width='26' stroke-linecap='round'/%3E%3Cpath d='M162 212 Q256 158 350 212' fill='none' stroke='%2322c55e' stroke-width='24' stroke-linecap='round'/%3E%3Cpath d='M192 255 L320 255 L256 392 Z' fill='none' stroke='%2322c55e' stroke-width='26' stroke-linejoin='round'/%3E%3C/svg%3E" class="w-full h-full rounded-full object-cover album-spin album-paused border-4 border-zinc-900" />
         <div class="absolute inset-0 m-auto w-10 h-10 rounded-full bg-zinc-950 border-2 border-zinc-700"></div>
       </div>
 
@@ -255,6 +261,7 @@
   <audio id="audioPlayer" crossorigin="anonymous"></audio>
 
   <script>
+    const DEFAULT_LOGO = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23111315'/%3E%3Cpath d='M130 165 Q256 95 382 165' fill='none' stroke='%2322c55e' stroke-width='26' stroke-linecap='round'/%3E%3Cpath d='M162 212 Q256 158 350 212' fill='none' stroke='%2322c55e' stroke-width='24' stroke-linecap='round'/%3E%3Cpath d='M192 255 L320 255 L256 392 Z' fill='none' stroke='%2322c55e' stroke-width='26' stroke-linejoin='round'/%3E%3C/svg%3E";
     const audio = document.getElementById('audioPlayer');
     let currentQueue = [];
     let currentIndex = -1;
@@ -267,9 +274,9 @@
     let customPlaylists = JSON.parse(localStorage.getItem('vmusic_playlists') || '{"My Favorites": []}');
 
     const fallbackTracks = [
-      { id: 'fb1', title: 'Kesariya (Studio Preview)', artist: 'Arijit Singh, Pritam', album: 'Brahmastra', artwork: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300&q=80', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
-      { id: 'fb2', title: 'Midnight Lo-Fi Chill', artist: 'V-Music Beats', album: 'Late Night Study', artwork: 'https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=300&q=80', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
-      { id: 'fb3', title: 'Punjabi Bass Boosted', artist: 'Desi Hip-Hop', album: 'V-Beats', artwork: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&q=80', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' }
+      { id: 'fb1', title: 'Kesariya (Studio Preview)', artist: 'Arijit Singh, Pritam', album: 'Brahmastra', artwork: DEFAULT_LOGO, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
+      { id: 'fb2', title: 'Midnight Lo-Fi Chill', artist: 'V-Music Beats', album: 'Late Night Study', artwork: DEFAULT_LOGO, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
+      { id: 'fb3', title: 'Punjabi Bass Boosted', artist: 'Desi Hip-Hop', album: 'V-Beats', artwork: DEFAULT_LOGO, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' }
     ];
 
     async function fetchSongs(query, labelText) {
@@ -575,7 +582,7 @@
         title: file.name.replace(/\.[^/.]+$/, ""),
         artist: 'Local Device Audio',
         album: 'Phone Storage',
-        artwork: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80',
+        artwork: DEFAULT_LOGO,
         url: URL.createObjectURL(file)
       }));
       currentQueue = localTracks;
